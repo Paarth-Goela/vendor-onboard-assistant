@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Colours from UI-mockup.html. Green, amber and red are only for check results. */
+:root {
+  color-scheme: light;
+  --ground: #eef1f5;
+  --sheet: #ffffff;
+  --ink: #151a2d;
+  --ink2: #565e76;
+  --line: #d9dee8;
+  --line2: #c3cad8;
+  --carbon: #2e3c9b;
+  --carbon-dark: #222d78;
+  --carbon-soft: #e9ecfa;
+  --pass: #1c7348;
+  --pass-soft: #e1f2e9;
+  --ask: #8e5206;
+  --ask-mark: #d98a1b;
+  --ask-soft: #fcefd9;
+  --stop: #ab231b;
+  --stop-soft: #fbe5e3;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-carbon: var(--carbon);
+  --color-carbon-dark: var(--carbon-dark);
+  --color-carbon-soft: var(--carbon-soft);
+  --color-pass: var(--pass);
+  --color-pass-soft: var(--pass-soft);
+  --color-ask: var(--ask);
+  --color-ask-mark: var(--ask-mark);
+  --color-ask-soft: var(--ask-soft);
+  --color-stop: var(--stop);
+  --color-stop-soft: var(--stop-soft);
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--carbon);
+  outline-offset: 2px;
+}
