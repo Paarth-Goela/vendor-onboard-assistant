@@ -36,6 +36,7 @@ const SCHEMA = [
     reason text,
     decided_at timestamptz,
     last_ask_at timestamptz,
+    lab jsonb,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
   )`,
