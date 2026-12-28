@@ -13,6 +13,7 @@ import { Decision } from "./decision";
 import { LabStrip } from "./lab-strip";
 import { Manage, WriteToVendor } from "./manage";
 import { TABS, type Tab } from "@/lib/tabs";
+import { CopyButton } from "@/components/copy-link";
 
 export const TITLES = [
   "Every document is there",
@@ -95,12 +96,13 @@ export function CaseView({ d, texts, tab = "overview" }: { d: CaseDetail; texts:
       {d.c.source === "sample" && <LabStrip d={d} busy={Boolean(watching)} />}
       <div className="title">
         <div>
+          <p className="eyebrow">Vendor case</p>
           <h1>
             {d.c.name ?? "Name not known yet"}
             {d.c.source === "sample" && <span className="label-sample">Sample</span>}
           </h1>
           <p className="small" style={{ fontSize: 14, marginTop: 4 }}>
-            {d.c.answers.country ?? "Country not given yet"}. Case {d.c.code}. Trusted contact: {d.c.contact ?? "none, this form had no case code"}
+            Case {d.c.code} · {d.c.answers.country ?? "Country not given yet"} · Trusted contact: {d.c.contact ?? "none, this form had no case code"}
           </p>
         </div>
         {watching && (
@@ -109,49 +111,107 @@ export function CaseView({ d, texts, tab = "overview" }: { d: CaseDetail; texts:
           </button>
         )}
       </div>
-      <Steps d={d} run={run} visible={visible} watching={Boolean(watching)} />
-      {stopped && <Stopped caseId={d.c.id} failed={run!.status === "failed"} />}
-      <nav className="tabs" aria-label="This vendor">
-        {TABS.map((t) => (
-          <Link key={t.id} href={t.id === "overview" ? `/vendor/${d.c.id}` : `/vendor/${d.c.id}?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined} scroll={false}>
-            {t.label}
-            {t.id === "messages" && d.messages.some((m) => m.for_person) && <span className="dot" aria-label="A question is waiting for a person" />}
-          </Link>
-        ))}
-      </nav>
-      {watching && tab === "overview" ? (
-        <div className="stack">
-          <LiveRun visible={visible} running={live} />
-        </div>
-      ) : tab === "messages" ? (
-        <div className="case">
+      <QuickActions d={d} />
+      <section className="sheet casepanel" aria-label="Application">
+        <Status d={d} watching={Boolean(watching)} />
+        <Steps d={d} run={run} visible={visible} watching={Boolean(watching)} />
+        {stopped && <Stopped caseId={d.c.id} failed={run!.status === "failed"} />}
+        <nav className="tabs" aria-label="This vendor">
+          {TABS.map((t) => (
+            <Link key={t.id} href={t.id === "overview" ? `/vendor/${d.c.id}` : `/vendor/${d.c.id}?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined} scroll={false}>
+              {t.label}
+              {t.id === "messages" && d.messages.some((m) => m.for_person) && <span className="dot" aria-label="A question is waiting for a person" />}
+            </Link>
+          ))}
+        </nav>
+        {watching && tab === "overview" ? (
           <div className="stack">
-            <WriteToVendor d={d} />
+            <LiveRun visible={visible} running={live} />
           </div>
-          <Chat d={d} />
-        </div>
-      ) : (
-        <div className="stack">
-          {tab === "overview" && (
-            <>
-              <Decision d={d} texts={texts} />
-              <Manage d={d} />
-            </>
-          )}
-          {tab === "checks" && (d.c.results ? <ChecksBox d={d} /> : <p className="small sheet pad">The checks have not run yet. They run when the vendor sends the form.</p>)}
-          {tab === "papers" && (d.papers.length ? <Papers d={d} open /> : <p className="small sheet pad">No papers yet. They appear here when the vendor sends them, and are kept until a person deletes one.</p>)}
-          {tab === "history" && (
-            <>
-              <HistoryBox d={d} open />
-              {d.c.extras?.length > 0 && <Extras extras={d.c.extras} />}
-            </>
-          )}
-        </div>
-      )}
+        ) : tab === "messages" ? (
+          <div className="case">
+            <div className="stack">
+              <WriteToVendor d={d} />
+            </div>
+            <Chat d={d} />
+          </div>
+        ) : (
+          <div className="stack">
+            {tab === "overview" && (
+              <div className="ov">
+                <div className="stack">
+                  <Decision d={d} texts={texts} />
+                </div>
+                <div className="stack">
+                  <Manage d={d} />
+                </div>
+              </div>
+            )}
+            {tab === "checks" && (d.c.results ? <ChecksBox d={d} /> : <p className="small sheet pad">The checks have not run yet. They run when the vendor sends the form.</p>)}
+            {tab === "papers" && (d.papers.length ? <Papers d={d} open /> : <p className="small sheet pad">No papers yet. They appear here when the vendor sends them, and are kept until a person deletes one.</p>)}
+            {tab === "history" && (
+              <>
+                <HistoryBox d={d} open />
+                {d.c.extras?.length > 0 && <Extras extras={d.c.extras} />}
+              </>
+            )}
+          </div>
+        )}
+      </section>
       <div className="sr" aria-live="polite">
         {watching ? (visible.at(-1)?.title ?? "Starting the run") : d.state.why}
       </div>
     </>
+  );
+}
+
+/** The row of quick links under the title. Opening the vendor's own form or inbox is for sample cases only, as with "Act as the vendor". */
+function QuickActions({ d }: { d: CaseDetail }) {
+  const origin = useOrigin();
+  const sample = d.c.source === "sample";
+  return (
+    <div className="acts quick">
+      <Link className="btn sm" href="/">
+        Back to vendors
+      </Link>
+      {sample && d.c.round < 1 && (
+        <Link className="btn sm" href={`/form?case=${d.c.code}`} target="_blank">
+          Open vendor form
+        </Link>
+      )}
+      {sample && d.c.round > 0 && (
+        <Link className="btn sm" href={`/inbox/${d.c.code}`} target="_blank">
+          Vendor inbox
+        </Link>
+      )}
+      {d.c.status === "pending" && <CopyButton url={`${origin}/form?case=${d.c.code}`} label="Copy form link" />}
+    </div>
+  );
+}
+
+const STAGE: Record<string, string> = { you: "Needs you", vendor: "Waiting for the vendor", hold: "On hold", done: "Decided" };
+
+/** Where the case stands, and how many of the 14 checks are clear: passed, not needed, or accepted by a person. Counted from the saved results. */
+function Status({ d, watching }: { d: CaseDetail; watching: boolean }) {
+  const r = d.c.results ?? [];
+  const clear = r.filter((c) => c.result === "pass" || c.result === "not_needed" || (c.result === "person" && d.c.accepted?.[c.n])).length;
+  const head = watching ? "The checks are running" : d.c.status !== "pending" ? d.state.label : d.c.round < 1 ? "Waiting for the vendor's form" : STAGE[d.state.group];
+  return (
+    <div className="status">
+      <div className="fr">
+        <div>
+          <p className="eyebrow">Application status</p>
+          <p className="stage">{head}</p>
+        </div>
+        <p className="count">
+          {r.length ? `${clear} of 14 checks clear` : "Checks not run yet"}
+          {r.length > 0 && <span className="small">Passed, not needed or accepted by a person</span>}
+        </p>
+      </div>
+      <div className="progress" role="img" aria-label={`${clear} of 14 checks clear`}>
+        <i style={{ width: `${(clear / 14) * 100}%` }} />
+      </div>
+    </div>
   );
 }
 
@@ -291,8 +351,8 @@ function Stopped({ caseId, failed }: { caseId: string; failed: boolean }) {
 /** One word for each result, so the list never relies on colour alone. */
 const RESULT_WORD: Record<CheckResult["result"], string> = {
   pass: "Passed",
-  ask: "Asked the vendor",
-  person: "Needs a person",
+  ask: "Asked vendor",
+  person: "Review",
   waiting: "Waiting",
   not_needed: "Not needed",
 };
@@ -309,11 +369,11 @@ function ChecksBox({ d }: { d: CaseDetail }) {
   const row = (c: CheckResult) => {
     const acc = d.c.accepted?.[c.n];
     return (
-      <div className={`ck ${cls(c.result)}`} key={c.n}>
-        <span className="mk">{c.result === "pass" ? <Icon name="check" /> : c.result === "ask" || c.result === "person" ? <Icon name="bang" /> : null}</span>
-        <span>
+      <div className={`chk ${cls(c.result)}`} key={c.n}>
+        <span className={`badge ${acc ? "b" : cls(c.result)}`}>{acc ? "Accepted" : RESULT_WORD[c.result]}</span>
+        <span className="chk-body">
           <span className="ti">
-            {c.title} <span className={`res ${cls(c.result)}`}>{RESULT_WORD[c.result]}</span>
+            {c.n}. {c.title}
           </span>
           <span className="nt">{c.sentence}</span>
           {acc && (
@@ -322,6 +382,11 @@ function ChecksBox({ d }: { d: CaseDetail }) {
             </span>
           )}
         </span>
+        {c.result === "person" && !acc && d.c.status === "pending" && (
+          <Link className="btn sm" href={`/vendor/${d.c.id}`}>
+            Review
+          </Link>
+        )}
       </div>
     );
   };
@@ -337,16 +402,14 @@ function ChecksBox({ d }: { d: CaseDetail }) {
         </button>
       </div>
       {all ? (
-        <div className="cols">
-          {GROUPS.map(([g, x, y]) => (
-            <div key={g}>
-              <h3>{g}</h3>
-              {r.slice(x, y).map(row)}
-            </div>
-          ))}
-        </div>
+        GROUPS.map(([g, x, y]) => (
+          <div key={g} className="chkgroup">
+            <h3>{g}</h3>
+            {r.slice(x, y).map(row)}
+          </div>
+        ))
       ) : bad.length ? (
-        <div className="bad">{bad.map(row)}</div>
+        <div className="chklist">{bad.map(row)}</div>
       ) : (
         <p className="small" style={{ marginTop: 4 }}>
           Complete, consistent and credible.{na ? ` ${na} checks are only for Indian companies.` : ""}
@@ -603,17 +666,15 @@ function HistoryBox({ d, open = false }: { d: CaseDetail; open?: boolean }) {
   return (
     <details className="sheet pad" open={open}>
       <summary>History</summary>
-      <ul className="hist">
+      <ol className="timeline">
         {d.history.map((h) => (
           <li key={h.id}>
+            <b>{h.who}</b>
+            <span>{h.body}</span>
             <time>{new Date(h.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
-            <span>
-              <span className="small">{h.who}: </span>
-              {h.body}
-            </span>
           </li>
         ))}
-      </ul>
+      </ol>
     </details>
   );
 }

@@ -1,5 +1,6 @@
 import type { Answers, CheckInput, Kind, Paper } from "@/lib/checks/types";
 import { runChecks } from "@/lib/checks";
+import { loadReference } from "@/lib/reference";
 import { KIND_OF } from "@/lib/checks/papers";
 import { newId, sql } from "@/lib/db";
 import { NotAllowed } from "@/lib/decide";
@@ -100,6 +101,14 @@ export async function preview(draft: string, answers: Partial<Answers>, ids: str
  * What is left on an unsent form: only the amber asks, which the vendor can fix. A red result never appears here.
  * The secrets are every number we hold, so the guide's AI note can be checked for them.
  */
+/**
+ * Something still missing, not something that does not match: check 1 (papers and country), and the fixed questions
+ * other checks ask when an answer was left empty. Everything else is a mismatch, shown in red on our form.
+ */
+export function isMissing(a: { n: number; text: string }) {
+  return a.n === 1 || /It was not (attached|filled in|chosen)|not chosen on the form|^Which office will we pay/.test(a.text);
+}
+
 export async function previewAsks(draft: string, answers: Partial<Answers>, ids: string[], name: string | null) {
   const papers = await draftPapers(draft, ids.slice(0, 20));
   const input: CheckInput = {
@@ -111,10 +120,11 @@ export async function previewAsks(draft: string, answers: Partial<Answers>, ids:
     isFirstForm: true,
     baseline: { accounts: [], bankCode: null, confirmedWith: null },
     others: [],
+    ref: await loadReference(),
   };
   const results = runChecks(input);
   const asks = results.filter((r) => r.result === "ask").flatMap((r) => r.asks.map((a) => ({ n: r.n, ...a })));
   const held = [...Object.values(answers), ...papers.flatMap((p) => [p.first, p.second].flatMap((r) => (r ? Object.values(r.fields) : [])))];
   const secrets = held.filter((v): v is string => typeof v === "string" && /\d/.test(v));
-  return { asks, secrets, left: asks.map((a) => ({ n: a.n, text: a.text })) };
+  return { asks, secrets, left: asks.map((a) => ({ n: a.n, text: a.text, missing: isMissing(a) })) };
 }

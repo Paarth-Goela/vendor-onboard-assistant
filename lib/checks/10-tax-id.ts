@@ -1,4 +1,4 @@
-import { GST_STATES } from "@/lib/data/gst-states";
+import { refOf } from "@/lib/data/reference";
 import type { Check, Kind, Paper, TextField, VendorAsk } from "./types";
 import { ask, pass, waiting, person } from "./result";
 import { clearer, current, neededFor, read, readOnce, waitFor, ssnInstead } from "./papers";
@@ -43,7 +43,7 @@ export const check10: Check = (input) => {
   if (indian) {
     const g = look("gst", "gstin");
     const result = g ? gstinCheck(g.value) : "ok";
-    if (g && result === "ok" && !GST_STATES[g.value.slice(0, 2)]) {
+    if (g && result === "ok" && !refOf(input).states[g.value.slice(0, 2)]) {
       // Right shape and check digit, but the first two digits are not a GST state or territory code.
       flag(
         `The GSTIN ${g.value} starts with ${g.value.slice(0, 2)}, which is not a GST state code`,

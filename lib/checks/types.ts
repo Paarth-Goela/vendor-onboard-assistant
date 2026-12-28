@@ -1,3 +1,4 @@
+import type { Reference } from "@/lib/data/reference";
 /**
  * What the fourteen checks read, and what each one gives back.
  * The checks are plain code: no AI, no database, no network. The same papers always give the same result.
@@ -115,6 +116,7 @@ export interface CheckInput {
   isFirstForm: boolean;
   baseline: BankBaseline;
   others: OtherCase[];
+  ref?: Reference; // banks and GST state codes, loaded from the database by the run. Missing: the code copy
 }
 
 /** One thing to ask the vendor. Safe to show them: no account number, tax ID or red-flag reason. */

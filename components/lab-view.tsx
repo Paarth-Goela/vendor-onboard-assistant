@@ -5,7 +5,9 @@ import { useRef, useState } from "react";
 import type { LabData } from "@/lib/lab-view";
 import { AutoRefresh } from "./auto-refresh";
 import { OcrChecker } from "./ocr-checker";
+import { KnownPapers } from "./known-papers";
 import { post, when } from "./post";
+import { PageHead } from "./page-head";
 
 /** The test lab. The only place with demo and fault controls. */
 export function LabView({ d }: { d: LabData }) {
@@ -48,10 +50,9 @@ export function LabView({ d }: { d: LabData }) {
         </p>
       </div>
 
-      <div className="head">
-        <h1>Test lab</h1>
+      <PageHead title="Scenario test lab">
         <p>Everything made here goes through the same reading and checks as a real form, and carries a &ldquo;Sample&rdquo; label. Real vendors never see this page.</p>
-      </div>
+      </PageHead>
       {msg.text && (
         <p className={msg.bad ? "problem" : "note"} role={msg.bad ? "alert" : "status"} style={{ marginBottom: 18 }}>
           {msg.text}
@@ -66,8 +67,8 @@ export function LabView({ d }: { d: LabData }) {
               <p>How papers are read</p>
               <p className="small">
                 {d.mode === "live"
-                  ? "Live (the default): plain code reads each paper first (a PDF's own text, then OCR). A file from our sample collection is recognised by its contents: if plain code is not sure of it, its stored data is filled in, and the screen says \"Saved reading\". Gemini reads only papers that are not ours, and every reply."
-                  : "Saved readings: as Live, and test lab replies also use their picked answers instead of Gemini, and the screen says \"Saved reading\". Papers that are not ours, and real replies, are still read by Gemini."}
+                  ? "Live (the default): a file in our database (our sample papers and the test dataset) is recognised by its exact contents and not read at all: its stored fields go straight to the checks, and the screen says \"Saved reading\". Any other paper is read by plain code (a PDF's own text, then OCR), and Gemini only if plain code is not sure. Gemini also reads every reply."
+                  : "Saved readings: as Live, and test lab replies also use their picked answers instead of Gemini, and the screen says \"Saved reading\". Papers not in our database, and real replies, are still read as in Live."}
               </p>
               <p className="small" style={{ marginTop: 6 }}>
                 Gemini&rsquo;s free plan allows about 20 requests a day per model. One vendor uses about 5, so live reading handles roughly 6 to 8 vendors a day.
@@ -91,8 +92,11 @@ export function LabView({ d }: { d: LabData }) {
         </div>
 
         <div className="sheet pad">
-          <h2 style={{ marginBottom: 12 }}>Sample vendors</h2>
-          <div className="grid2">
+          <h2>Sample vendors</h2>
+          <p className="small" style={{ margin: "4px 0 16px" }}>
+            Seven made-up vendors: two normal ones and five that each show one hard case. Each button makes that vendor and runs it.
+          </p>
+          <div className="grid2 scen">
             {d.stories.map((s) => (
               <div className="tile" key={s.key}>
                 <h3>{s.title}</h3>
@@ -133,6 +137,8 @@ export function LabView({ d }: { d: LabData }) {
         </div>
 
         <OcrChecker />
+
+        <KnownPapers />
 
         <div className="sheet pad">
           <h2>Faulty papers and the vendor&apos;s side</h2>

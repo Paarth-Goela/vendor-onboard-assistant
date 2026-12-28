@@ -9,7 +9,9 @@ type Result = {
   lines: { text: string; conf: number }[];
   reading: { docType: string; about: string; fields: Record<string, unknown> } | null;
   reason: string | null;
+  known?: undefined;
 };
+type Known = { known: { label: string; source: string; reading: { docType: string; about: string; readable: boolean; fields: Record<string, unknown> } } };
 
 const PDF_SAYS = {
   read: "This PDF's own text is already enough, so in the app it is read from its text and OCR is not needed. OCR below is what a second reading would see.",
@@ -25,7 +27,7 @@ export function OcrChecker() {
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [out, setOut] = useState<Result | null>(null);
+  const [out, setOut] = useState<Result | Known | null>(null);
 
   const check = async () => {
     if (!file) return setErr("Choose a photo or PDF first.");
@@ -38,7 +40,7 @@ export function OcrChecker() {
       const res = await fetch("/api/lab/ocr", { method: "POST", body: f });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) setErr(body.error ?? "Something went wrong. Please try again.");
-      else setOut(body as Result);
+      else setOut(body as Result | Known);
     } catch {
       setErr("Could not reach the app. Check your connection and try again.");
     } finally {
@@ -46,7 +48,7 @@ export function OcrChecker() {
     }
   };
 
-  const fields = out?.reading ? Object.entries(out.reading.fields).filter(([, v]) => v !== null && v !== undefined) : [];
+  const fields = out && !out.known && out.reading ? Object.entries(out.reading.fields).filter(([, v]) => v !== null && v !== undefined) : [];
   return (
     <div className="sheet pad ocrcheck">
       <h2>OCR checker</h2>
@@ -79,7 +81,8 @@ export function OcrChecker() {
       </p>
       <div aria-live="polite">
         {busy && <p className="small">OCR is reading the file. This takes a few seconds.</p>}
-        {out && (
+        {out?.known && <KnownResult k={out.known} />}
+        {out && !out.known && (
           <div className="ocrout">
             <h3>{out.reading ? "OCR is sure: the app reads this without AI" : "OCR is not sure: in the app, Gemini reads this"}</h3>
             <p className="small">
@@ -119,6 +122,33 @@ export function OcrChecker() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/** A file in our database: OCR is skipped, as in the app, and its stored fields are shown. */
+function KnownResult({ k }: { k: Known["known"] }) {
+  const fields = Object.entries(k.reading.fields).filter(([, v]) => v !== null && v !== undefined);
+  return (
+    <div className="ocrout">
+      <h3>In our database: OCR is skipped</h3>
+      <p className="small">
+        This exact file is {k.source === "lab" ? "in our test dataset" : "one of our sample papers"} (&ldquo;{k.label}&rdquo;). It is matched by its contents, never its name, so in the app
+        it is not read by OCR or AI: its stored fields go straight to the fourteen checks, labelled &ldquo;Saved reading&rdquo;. {k.reading.about}.
+        {k.reading.readable ? "" : " It is stored as too unclear to read."}
+      </p>
+      {fields.length > 0 ? (
+        <dl className="facts">
+          {fields.map(([f, v]) => (
+            <div key={f}>
+              <dt>{f}</dt>
+              <dd className="mono">{String(v)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="small">No fields are stored for it.</p>
+      )}
     </div>
   );
 }

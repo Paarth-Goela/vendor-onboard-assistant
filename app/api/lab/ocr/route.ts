@@ -3,6 +3,8 @@ import { fail, guard, ok } from "@/lib/http";
 import { inspect, MAX_BYTES } from "@/lib/papers/inspect";
 import { MIN_NUMBER, MIN_WORD, ocrFile } from "@/lib/papers/ocr";
 import { pdfText, readingFromText } from "@/lib/papers/read-text";
+import { knownPaper } from "@/lib/known-papers";
+import { sha256 } from "@/lib/samples/papers";
 
 export const maxDuration = 60;
 
@@ -29,6 +31,11 @@ export async function POST(req: Request) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const look = await inspect(bytes, file.size);
     if (look.problem) return fail(PROBLEM[look.problem] ?? "That file cannot be read.");
+
+    // A file in our database (a sample paper or the test dataset) is not read at all, exactly as in the app:
+    // its stored fields are used, matched by the file's exact contents, never its name.
+    const known = await knownPaper(await sha256(bytes));
+    if (known) return ok({ known: { label: known.label, source: known.source, reading: known.reading } });
 
     // For a PDF, say first whether its own text would already have been enough, as in the app.
     let pdfOwnText: "read" | "not_sure" | "none" | null = null;

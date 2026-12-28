@@ -6,6 +6,8 @@ import { Strip } from "@/components/strip";
 import { when } from "@/components/post";
 import { dashboard, type Group, type Row } from "@/lib/views";
 import { DbError } from "@/components/db-error";
+import { PageHead } from "@/components/page-head";
+import { StartCase } from "@/components/start-case";
 
 export default function Page({ searchParams }: PageProps<"/">) {
   return (
@@ -25,6 +27,8 @@ const GROUPS: { group: Group; title: string; none: string }[] = [
 ];
 const SORTS = { updated: "Last change, newest first", oldest: "Last change, oldest first", name: "Name, A to Z" } as const;
 
+/** The dot beside each status word. Green only when every check agrees; grey while nothing has been judged yet. */
+const DOT: Record<string, string> = { "Ready to approve": "g", "Link sent": "b", "Checks running": "b" };
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const SOURCE = { google: "the parked Google Form", ours: "our AI form", sample: "test lab" };
 
@@ -56,31 +60,30 @@ async function Dashboard({ searchParams }: { searchParams: Params }) {
   return (
     <>
       <AutoRefresh seconds={5} />
-      <div className="head">
-        <h1>{you ? `${plural(you, "vendor")} ${you === 1 ? "needs" : "need"} you` : "You're all caught up"}</h1>
-        <p>
-          New vendors appear here when they send our AI form. The assistant chases missing papers, so you only step in when a person has
-          to decide.
-        </p>
+      <PageHead title={you ? `${plural(you, "vendor")} ${you === 1 ? "needs" : "need"} you` : "You're all caught up"} action={<StartCase />}>
+        <p>From submission to a decision you can explain. The assistant chases missing papers, so you only step in when a person has to decide.</p>
         {hideSamples && <p className="small">Sample cases from the test lab are hidden. Turn this off in the test lab.</p>}
-      </div>
+      </PageHead>
       <Numbers rows={data.rows} />
+      <section className="sheet panel" aria-labelledby="apps-t">
+      <div className="panelhead">
+        <h2 id="apps-t">Applications</h2>
       <form className="finder" action="/" role="search">
         {only && <input type="hidden" name="group" value={only} />}
-        <label className="field">
-          <span>Search by name, case code or contact</span>
-          <input name="q" defaultValue={q} maxLength={80} autoComplete="off" />
+        <label className="field grow">
+          <span className="sr">Search by name, case code or contact</span>
+          <input name="q" defaultValue={q} maxLength={80} autoComplete="off" placeholder="Search name, code or contact" />
         </label>
         <label className="field">
-          <span>Country</span>
+          <span className="sr">Country</span>
           <select name="country" defaultValue={country}>
-            <option value="">Any</option>
+            <option value="">Any country</option>
             <option>India</option>
             <option>USA</option>
           </select>
         </label>
         <label className="field">
-          <span>Sort by</span>
+          <span className="sr">Sort by</span>
           <select name="sort" defaultValue={sort}>
             {Object.entries(SORTS).map(([k, v]) => (
               <option key={k} value={k}>
@@ -89,7 +92,7 @@ async function Dashboard({ searchParams }: { searchParams: Params }) {
             ))}
           </select>
         </label>
-        <button className="btn" type="submit">
+        <button className="btn sm" type="submit">
           Show
         </button>
         {filtered && (
@@ -98,6 +101,7 @@ async function Dashboard({ searchParams }: { searchParams: Params }) {
           </Link>
         )}
       </form>
+      </div>
       {GROUPS.filter((g) => (only ? g.group === only : g.group !== "hold" || rows.some((r) => r.state.group === "hold"))).map((g) => (
         <Section key={g.group} rows={rows} group={g.group} title={g.title} none={filtered ? "No vendor matches." : g.none} />
       ))}
@@ -106,6 +110,8 @@ async function Dashboard({ searchParams }: { searchParams: Params }) {
           No vendors yet. Press &ldquo;Start a case&rdquo; above, or open the <Link className="link" href="/lab">test lab</Link> to run a sample vendor.
         </p>
       )}
+      </section>
+      <p className="small foot">Every number here is counted from saved cases. Made-up vendors, banks and papers only.</p>
     </>
   );
 }
@@ -113,15 +119,13 @@ async function Dashboard({ searchParams }: { searchParams: Params }) {
 /** The numbers at the top. Each one is counted from the saved cases, never made up. */
 function Numbers({ rows }: { rows: Row[] }) {
   const count = (f: (r: Row) => boolean) => rows.filter(f).length;
-  const decided = rows.filter((r) => r.decided && !r.history);
-  const avg = decided.length ? decided.reduce((n, r) => n + (new Date(r.decided!).getTime() - new Date(r.created).getTime()), 0) / decided.length : null;
-  const items: [string, string, string?][] = [
-    ["All vendors", String(rows.length)],
-    ["Need you", String(count((r) => r.state.group === "you"))],
-    ["Waiting for the vendor", String(count((r) => r.state.group === "vendor"))],
-    ["Approved", String(count((r) => r.state.label === "Approved"))],
-    ["Rejected", String(count((r) => r.state.label === "Rejected"))],
-    ["Average time to a decision", avg === null ? "None yet" : span(avg), decided.length ? `From ${plural(decided.length, "decision")}, sample history left out` : "No one has decided a case yet"],
+  const approved = count((r) => r.state.label === "Approved");
+  const rejected = count((r) => r.state.label === "Rejected");
+  const items: [string, number, string?][] = [
+    ["Total vendors", rows.length],
+    ["Needs you", count((r) => r.state.group === "you")],
+    ["Waiting", count((r) => r.state.group === "vendor"), "For the vendor"],
+    ["Completed", approved + rejected, `${approved} approved, ${rejected} rejected`],
   ];
   return (
     <dl className="numbers" aria-label="Numbers, counted from saved cases">
@@ -136,26 +140,18 @@ function Numbers({ rows }: { rows: Row[] }) {
   );
 }
 
-/** A length of time in plain words: minutes, hours or days. */
-function span(ms: number) {
-  const min = Math.max(1, Math.round(ms / 60000));
-  if (min < 60) return `${min} min`;
-  const h = Math.round(min / 60);
-  return h < 48 ? `${h} h` : `${Math.round(h / 24)} days`;
-}
-
 function Section({ rows, group, title, none }: { rows: Row[]; group: Group; title: string; none: string }) {
   const list = rows.filter((r) => r.state.group === group);
   return (
-    <section className="sec">
+    <section className="sec grp">
       <h2>
         {title} <span>{list.length}</span>
       </h2>
-      <div className="sheet">
+      <div className="rows">
         {list.length > 0 && (
           <div className="rowh" aria-hidden="true">
             <span>Vendor</span>
-            <span>Where it stands</span>
+            <span>Status</span>
             <span className="st">14 checks</span>
             <span>Next</span>
           </div>
@@ -165,16 +161,15 @@ function Section({ rows, group, title, none }: { rows: Row[]; group: Group; titl
             <Link className="rowv" key={r.id} href={`/vendor/${r.id}`}>
               <span>
                 <span className="nm">
-                  {r.name}
+                  {r.name} <span className="code">{r.code}</span>
                   {r.sample && <span className="label-sample">Sample</span>}
                 </span>
+                <span className="why">{r.state.why}</span>
                 <span className="small">
                   {r.where}, {r.state.why.startsWith("Link sent") ? "no form yet" : SOURCE[r.source]}, {when(r.updated)}
                 </span>
               </span>
-              <span className="why">
-                {group === "done" && <span className={`tag ${r.state.tag}`}>{r.state.label}</span>} {r.state.why}
-              </span>
+              <span className={`dot ${DOT[r.state.word] ?? r.state.tag}`}>{r.state.word}</span>
               <span className="st">
                 <Strip results={r.results} />
               </span>

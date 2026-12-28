@@ -14,6 +14,8 @@ export interface CaseState {
   label: string;
   why: string;
   button: "Review" | "Open";
+  /** A short word for where the case stands, shown next to its colour on the dashboard. */
+  word: string;
 }
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -22,15 +24,15 @@ export function stateOf(c: CaseRow, running: boolean): CaseState {
   const r = c.results ?? [];
   const amber = r.filter((x) => x.result === "ask");
   const red = r.filter((x) => x.result === "person" && !c.accepted?.[x.n]);
-  if (c.status === "approved") return { group: "done", tag: "g", label: "Approved", why: c.is_history ? "Sample history. Approved before the demo started" : "Everything agreed. This vendor can be paid", button: "Open" };
-  if (c.status === "rejected") return { group: "done", tag: "r", label: "Rejected", why: c.reason ?? "Rejected by a person", button: "Open" };
-  if (c.on_hold) return { group: "hold", tag: "b", label: "On hold", why: c.hold_reason ? `On hold: ${c.hold_reason}` : "On hold", button: "Open" };
-  if (c.round < 1) return { group: "vendor", tag: "a", label: "Pending", why: "Link sent. Form not filled in yet", button: "Open" };
-  if (running || !c.next) return { group: "you", tag: "b", label: "Pending", why: "The checks are running", button: "Open" };
-  if (c.handed_over) return { group: "you", tag: "a", label: "Pending", why: "No reply for 10 days. Please contact them", button: "Review" };
-  if (c.next === "vendor") return { group: "vendor", tag: "a", label: "Pending", why: `We asked for ${plural(amber.reduce((n, x) => n + Math.max(1, x.asks.length), 0), "thing")}: ${amber.map((x) => x.sentence).join(". ")}`, button: "Open" };
-  if (c.next === "ready" || !red.length) return { group: "you", tag: "b", label: "Pending", why: "Everything agrees. Ready for you to approve", button: "Review" };
-  return { group: "you", tag: "r", label: "Pending", why: red.map((x) => x.sentence).join(". "), button: "Review" };
+  if (c.status === "approved") return { group: "done", tag: "g", word: "Approved", label: "Approved", why: c.is_history ? "Sample history. Approved before the demo started" : "Everything agreed. This vendor can be paid", button: "Open" };
+  if (c.status === "rejected") return { group: "done", tag: "r", word: "Rejected", label: "Rejected", why: c.reason ?? "Rejected by a person", button: "Open" };
+  if (c.on_hold) return { group: "hold", tag: "b", word: "On hold", label: "On hold", why: c.hold_reason ? `On hold: ${c.hold_reason}` : "On hold", button: "Open" };
+  if (c.round < 1) return { group: "vendor", tag: "a", word: "Link sent", label: "Pending", why: "Link sent. Form not filled in yet", button: "Open" };
+  if (running || !c.next) return { group: "you", tag: "b", word: "Checks running", label: "Pending", why: "The checks are running", button: "Open" };
+  if (c.handed_over) return { group: "you", tag: "a", word: "Handed over", label: "Pending", why: "No reply for 10 days. Please contact them", button: "Review" };
+  if (c.next === "vendor") return { group: "vendor", tag: "a", word: "Waiting on vendor", label: "Pending", why: `We asked for ${plural(amber.reduce((n, x) => n + Math.max(1, x.asks.length), 0), "thing")}: ${amber.map((x) => x.sentence).join(". ")}`, button: "Open" };
+  if (c.next === "ready" || !red.length) return { group: "you", tag: "b", word: "Ready to approve", label: "Pending", why: "Everything agrees. Ready for you to approve", button: "Review" };
+  return { group: "you", tag: "r", word: "Red flag", label: "Pending", why: red.map((x) => x.sentence).join(". "), button: "Review" };
 }
 
 export interface Row {

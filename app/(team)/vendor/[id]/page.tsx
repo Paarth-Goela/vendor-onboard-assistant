@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -29,11 +28,6 @@ async function Vendor({ params, searchParams }: { params: Promise<{ id: string }
   }
   if (!d) notFound();
   return (
-    <>
-      <Link className="link" href="/">
-        All vendors
-      </Link>
-      <CaseView key={`${d.run?.id ?? "none"}-${d.running}`} d={JSON.parse(JSON.stringify(d))} texts={{ rejected: REJECTED, refused: REFUSED_CHANGE }} tab={tab} />
-    </>
+    <CaseView key={`${d.run?.id ?? "none"}-${d.running}`} d={JSON.parse(JSON.stringify(d))} texts={{ rejected: REJECTED, refused: REFUSED_CHANGE }} tab={tab} />
   );
 }

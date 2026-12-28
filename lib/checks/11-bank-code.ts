@@ -2,7 +2,8 @@ import type { Check, VendorAsk } from "./types";
 import { ask, pass, person, waiting } from "./result";
 import { clearer, current, read, readOnce, shortName } from "./papers";
 import { ifscShapeOk, routingCheck, tidy } from "./formats";
-import { IFSC_CODES, ROUTING_NUMBERS, namesBank } from "@/lib/data/banks";
+import { namesBank } from "@/lib/data/banks";
+import { refOf } from "@/lib/data/reference";
 
 const looksWrong = (label: string): VendorAsk => ({
   text: `The ${label} on your bank paper does not look right. Please send a clearer copy or a bank letter.`,
@@ -19,13 +20,14 @@ export const check11: Check = (input) => {
   if (!bank) return waiting(11, "Waiting for the bank paper");
   const ifsc = read(bank, "ifsc");
   const routing = read(bank, "routing");
+  const ref = refOf(input);
 
   if (ifsc.ok && !(routing.ok && input.answers.office === "USA")) {
     const code = tidy(ifsc.value);
     if (!ifscShapeOk(code)) {
       return ask(11, `${code} is not in the right format for an IFSC code`, [looksWrong("IFSC code")], readOnce(bank));
     }
-    const listed = IFSC_CODES[code];
+    const listed = ref.ifsc[code];
     if (!listed) {
       return person(11, `${code} is not in our list of made-up bank codes, so we cannot check it`, { reread: readOnce(bank) });
     }
@@ -54,7 +56,7 @@ export const check11: Check = (input) => {
       const sentence = result === "bad_shape" ? `Routing number ${code} is not nine digits` : `Routing number ${code} fails its check digit`;
       return ask(11, sentence, [looksWrong("routing number")], readOnce(bank));
     }
-    const listed = ROUTING_NUMBERS[code];
+    const listed = ref.routing[code];
     if (!listed) return pass(11, "Routing number passes its check digit. It is not in our list of banks, so which bank it belongs to was not checked");
     const named = read(bank, "bank");
     if (!named.ok) return waiting(11, clearer(bank));

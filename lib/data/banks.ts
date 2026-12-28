@@ -31,4 +31,4 @@ export function namesBank(onPaper: string, bank: string): boolean {
 }
 
 /** The bank from our list that a paper names, if any. */
-export const bankNamed = (onPaper: string) => BANKS.find((b) => namesBank(onPaper, b.name)) ?? null;
+export const bankNamed = (onPaper: string, banks: { name: string; country: Country }[] = BANKS) => banks.find((b) => namesBank(onPaper, b.name)) ?? null;

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Onboarding — Vendor Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Slim Left Navigation Rail -->
+  <aside class="w-52 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+    <div class="flex flex-col">
+      <!-- Brand Header -->
+      <div class="h-14 px-lg border-b border-outline-variant flex items-center justify-between">
+        <a href="/" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="20" height="20" rx="4" fill="#111111"/>
+            <rect x="4" y="4" width="5" height="5" rx="1" fill="#FFFFFF"/>
+            <rect x="11" y="4" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.45"/>
+            <rect x="4" y="11" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.45"/>
+            <rect x="11" y="11" width="5" height="5" rx="1" fill="#FFFFFF"/>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Vendor Ops</span>
+        </a>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v1.0</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Primary navigation" class="px-md py-lg flex flex-col gap-xs">
+        <a href="/" aria-current="page" class="flex items-center justify-between px-sm py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Vendors</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10</span>
+        </a>
+
+        <a href="/?group=you" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Needs you</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4</span>
+        </a>
+
+        <a href="/?group=vendor" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Chasing</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3</span>
+        </a>
+
+        <a href="/?group=done" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Completed</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2</span>
+        </a>
+
+        <div class="my-sm border-t border-outline-variant"></div>
+
+        <a href="/lab" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Test lab</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">↗</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Quiet Assistant Status -->
+    <div class="p-md border-t border-outline-variant flex flex-col gap-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Assistant active</span>
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+      </div>
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 checks · Demo data</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Header -->
+    <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-xl flex items-center justify-between sticky top-0 z-20 shrink-0">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Vendor onboarding</h1>
+        <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">AI and code read papers. You decide on exceptions.</span>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        id="open-start-case-btn"
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Start a case</span>
+      </button>
+    </header>
+
+    <!-- Operational Insights Strip (3 high-signal metrics with pictorial micro-visuals) -->
+    <section aria-label="Operational insights" class="bg-surface border-b border-outline-variant grid grid-cols-3 divide-x divide-outline-variant shrink-0">
+      <div class="px-xl py-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">HANDLED WITHOUT TOUCH</span>
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">6 / 10</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">60%</span>
+          <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">chased or cleared automatically</span>
+        </div>
+        <!-- 10-case segmented pipeline bar -->
+        <div class="flex items-center gap-xs pt-xs" aria-hidden="true">
+          <span class="h-1.5 flex-1 rounded-full bg-success" title="Approved"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-success" title="Approved"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-warning" title="Chasing"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-warning" title="Chasing"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-warning" title="Chasing"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-outline" title="On hold"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-surface-container border border-outline-variant" title="Needs you"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-surface-container border border-outline-variant" title="Needs you"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-surface-container border border-outline-variant" title="Needs you"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-surface-container border border-outline-variant" title="Needs you"></span>
+        </div>
+      </div>
+
+      <div class="px-xl py-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">TOP BLOCKERS RIGHT NOW</span>
+          <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-danger-container" data-design-text-token="mono-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+            ACTION
+          </span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</span>
+          <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">cases stopped by hard rules</span>
+        </div>
+        <!-- Pictorial blocker breakdown -->
+        <div class="flex items-center gap-sm pt-xs">
+          <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-danger-container text-on-danger-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1" y="2.5" width="10" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M1 5h10" stroke="currentColor" stroke-width="1.3"/></svg>
+            1 bank
+          </span>
+          <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-danger-container text-on-danger-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="4.5" y="3.5" width="6" height="7" rx="1" fill="#FDF0EE" stroke="currentColor" stroke-width="1.2"/></svg>
+            1 dup ID
+          </span>
+          <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-warning-container text-on-warning-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.5V6l1.8 1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            1 silent
+          </span>
+        </div>
+      </div>
+
+      <div class="px-xl py-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">READY TO APPROVE</span>
+          <span class="font-mono text-mono-sm text-on-success-container" data-design-text-token="mono-sm">14 / 14</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1</span>
+          <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Coromandel Tiles passed all checks</span>
+        </div>
+        <!-- 14-check green matrix -->
+        <div class="flex items-center gap-xs pt-xs" aria-hidden="true">
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+          <span class="w-2 h-1.5 rounded-sm bg-success"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Workspace: Clean Case Queue + Insightful Inspector -->
+    <main class="flex-1 min-h-0 flex">
+
+      <!-- Left Queue Column -->
+      <section aria-label="Vendor cases queue" class="flex-1 min-w-0 bg-surface-container-lowest flex flex-col">
+
+        <!-- Filter & Search Toolbar -->
+        <div class="px-xl border-b border-outline-variant flex items-center justify-between gap-md">
+          <div role="group" aria-label="Filter by group" class="flex items-center gap-lg">
+            <button type="button" data-filter="all" class="filter-tab py-md border-b-2 border-primary text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All</span>
+            </button>
+            <button type="button" data-filter="you" class="filter-tab py-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Needs you</span>
+            </button>
+            <button type="button" data-filter="vendor" class="filter-tab py-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Chasing</span>
+            </button>
+            <button type="button" data-filter="hold" class="filter-tab py-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">On hold</span>
+            </button>
+            <button type="button" data-filter="done" class="filter-tab py-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Done</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-sm py-sm">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="w-44">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-sm text-on-surface-variant text-headline-md pointer-events-none" aria-hidden="true">search</span>
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Search…"
+                  class="w-full rounded border border-outline-variant bg-surface px-xl pr-sm py-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+                >
+              </div>
+            </label>
+
+            <select id="sort-select" aria-label="Sort cases" class="rounded border border-outline-variant bg-surface px-sm py-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="priority">Priority</option>
+              <option value="name">Name A–Z</option>
+              <option value="code">Case code</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Clean, Spacious Case Rows (with architectural monograms & mini progress tracks) -->
+        <div id="cases-container" class="divide-y divide-outline-variant">
+
+          <!-- Row 1: Nilgiri Packaging -->
+          <button type="button" data-case-row data-name="Nilgiri Packaging Pvt Ltd" data-code="V-8M2P9" data-group="you" data-priority="1" aria-pressed="true" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md bg-surface-container-low border-l-2 border-primary hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface" aria-hidden="true">NP</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Nilgiri Packaging Pvt Ltd</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-8M2P9</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Bank account changed from ••••4471 to ••••9082 · Call Meera Krishnan</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-danger shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Red flag</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-danger rounded-full" style="width: 85%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 2: The copycat -->
+          <button type="button" data-case-row data-name="The copycat" data-code="V-5K1W3" data-group="you" data-priority="2" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">TC</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">The copycat</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-5K1W3</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Duplicate GSTIN matching approved vendor Kaveri Textiles Pvt Ltd</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-danger shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Red flag</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-danger rounded-full" style="width: 78%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 3: Cedar Point Supply LLC -->
+          <button type="button" data-case-row data-name="Cedar Point Supply LLC" data-code="V-9T4N2" data-group="you" data-priority="3" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">CP</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Cedar Point Supply LLC</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-9T4N2</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">No reply for 10 days after 2 reminders · Handed over to team</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-danger shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Handed over</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-danger rounded-full" style="width: 71%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 4: Coromandel Tiles Pvt Ltd -->
+          <button type="button" data-case-row data-name="Coromandel Tiles Pvt Ltd" data-code="V-3R7K4" data-group="you" data-priority="4" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">CT</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Coromandel Tiles Pvt Ltd</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-3R7K4</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">All 14 checks passed · Confirm tax ID &amp; bank to approve</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Ready to approve</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 5: Saffron Home Foods Pvt Ltd -->
+          <button type="button" data-case-row data-name="Saffron Home Foods Pvt Ltd" data-code="V-4H6L1" data-group="vendor" data-priority="5" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">SH</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Saffron Home Foods Pvt Ltd</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-4H6L1</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Assistant asked for GST certificate, PAN card, and bank letter</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Waiting on vendor</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-warning rounded-full" style="width: 64%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">9/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 6: Bluepeak Software Inc -->
+          <button type="button" data-case-row data-name="Bluepeak Software Inc" data-code="V-7Q3D8" data-group="vendor" data-priority="6" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">BS</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Bluepeak Software Inc</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-7Q3D8</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">US entity with Indian bank account · Asked for explanation</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Waiting on vendor</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-warning rounded-full" style="width: 92%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">13/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 7: Malwa Print House Pvt Ltd -->
+          <button type="button" data-case-row data-name="Malwa Print House Pvt Ltd" data-code="V-2C9F5" data-group="vendor" data-priority="7" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">MP</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Malwa Print House Pvt Ltd</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-2C9F5</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Link sent to Rohan Verma · Form not filled in yet</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-outline shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Link sent</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-outline rounded-full" style="width: 0%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 8: Meridian Paper Works Pvt Ltd -->
+          <button type="button" data-case-row data-name="Meridian Paper Works Pvt Ltd" data-code="V-6J8B4" data-group="hold" data-priority="8" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">MW</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Meridian Paper Works Pvt Ltd</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-6J8B4</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">On hold while confirming company type · Reminders paused</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-outline shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">On hold</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-outline rounded-full" style="width: 78%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 9: Kaveri Textiles Pvt Ltd -->
+          <button type="button" data-case-row data-name="Kaveri Textiles Pvt Ltd" data-code="V-1A4X7" data-group="done" data-priority="9" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">KT</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Kaveri Textiles Pvt Ltd</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-1A4X7</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Approved with written reason · Ready to pay</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Approved</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14/14</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 10: Lakeshore Design LLC -->
+          <button type="button" data-case-row data-name="Lakeshore Design LLC" data-code="V-1B5Y8" data-group="done" data-priority="10" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-lg px-xl py-md border-l-2 border-transparent hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center shrink-0 font-mono text-mono-sm text-on-surface-variant" aria-hidden="true">LD</div>
+              <div class="flex flex-col min-w-0 gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Lakeshore Design LLC</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-1B5Y8</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Approved with written reason · Ready to pay</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-lg shrink-0">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Approved</span>
+              </div>
+              <div class="flex items-center gap-sm w-24 justify-end">
+                <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden" aria-hidden="true">
+                  <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14/14</span>
+              </div>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" hidden class="px-xl py-3xl text-center">
+          <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No matching cases</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-xs" data-design-text-token="body-sm">Try another name, case code, or clear the active filter.</p>
+        </div>
+      </section>
+
+      <!-- Right Insightful Case Inspector -->
+      <aside aria-label="Selected case insight" class="w-[380px] shrink-0 border-l border-outline-variant bg-surface p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-lg">
+
+          <!-- Header -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span id="inspector-code" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">V-8M2P9 · INDIA</span>
+              <span class="inline-flex items-center gap-xs">
+                <span id="inspector-status-dot" class="w-2 h-2 rounded-full bg-danger" aria-hidden="true"></span>
+                <span id="inspector-status-text" class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Red flag</span>
+              </span>
+            </div>
+            <h2 id="inspector-name" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Nilgiri Packaging Pvt Ltd</h2>
+            <p id="inspector-contact" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Trusted contact: Meera Krishnan · +91 98401 •••12</p>
+          </div>
+
+          <!-- Next Required Action -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">NEXT STEP</span>
+            <p id="inspector-action" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Call Meera Krishnan on the trusted number to confirm the bank account change before deciding.</p>
+          </div>
+
+          <!-- Pictorial Papers Strip -->
+          <div class="grid grid-cols-3 gap-sm">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="19" height="23" rx="2" fill="#FAF9F7" stroke="#E6E5E0"/>
+                  <path d="M4 6h12M4 10h8M4 14h10" stroke="#7A7974" stroke-width="1.2" stroke-linecap="round"/>
+                  <rect x="4" y="17.5" width="7" height="2.5" rx="0.5" fill="#16794F" fill-opacity="0.25"/>
+                </svg>
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">GST Cert</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">100% read</span>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="19" height="23" rx="2" fill="#FAF9F7" stroke="#E6E5E0"/>
+                  <rect x="4" y="5" width="5" height="6" rx="1" fill="#EAE9E4"/>
+                  <path d="M11 6h5M11 9.5h4M4 14.5h12M4 18h8" stroke="#7A7974" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">PAN Card</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">97% OCR</span>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-danger/40 rounded-md p-sm flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true" class="my-0.5">
+                  <rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="#FDF0EE" stroke="#B9382C" stroke-opacity="0.4"/>
+                  <path d="M3.5 5h9M3.5 8.5h14" stroke="#842118" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round"/>
+                  <rect x="13" y="11" width="7.5" height="3.5" rx="0.5" fill="#B9382C" fill-opacity="0.2" stroke="#B9382C" stroke-width="0.8"/>
+                </svg>
+                <span class="w-2 h-2 rounded-full bg-danger" aria-hidden="true"></span>
+              </div>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cheque</span>
+              <span class="font-mono text-mono-sm text-on-danger-container" data-design-text-token="mono-sm">••••4471</span>
+            </div>
+          </div>
+
+          <!-- Evidence Comparison (What the assistant found) -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="px-md py-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">WHAT ASSISTANT FOUND</span>
+              <span id="inspector-score" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">12 / 14 passed</span>
+            </div>
+            <div id="inspector-evidence" class="divide-y divide-outline-variant">
+              <div class="px-md py-sm flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Form bank account</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">••••9082</span>
+              </div>
+              <div class="px-md py-sm flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cancelled cheque</span>
+                <span class="font-mono text-mono-sm text-on-danger-container" data-design-text-token="mono-sm">••••4471 (mismatch)</span>
+              </div>
+              <div class="px-md py-sm flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GSTIN &amp; PAN</span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Verified format</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approve Lock Reason -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md px-md py-sm flex items-center justify-between gap-sm">
+            <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Approve button
+            </span>
+            <span id="inspector-lock" class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Locked (call needed)</span>
+          </div>
+
+        </div>
+
+        <!-- Primary Action -->
+        <div class="pt-md border-t border-outline-variant">
+          <a id="inspector-open-link" href="/vendor/V-8M2P9" class="w-full inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Open decision card</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Start a Case Modal -->
+  <div id="start-case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="start-case-title" class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-on-surface/40">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-xl w-full max-w-lg flex flex-col">
+      <div class="px-xl py-lg border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h2 id="start-case-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Start a case</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-xs" data-design-text-token="body-sm">Creates a form link for one vendor. Made-up demo data only.</p>
+        </div>
+        <button id="close-start-case-btn" type="button" aria-label="Close dialog" class="p-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="start-case-form" class="px-xl py-lg flex flex-col gap-md">
+        <!-- COMPONENT: input-field-text -->
+        <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <label for="vendor-name-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Vendor legal name (required)</label>
+          <input id="vendor-name-input" name="legalName" type="text" required placeholder="e.g., Coromandel Tiles Pvt Ltd" class="rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="trusted-contact-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Trusted contact name (required)</label>
+            <input id="trusted-contact-input" name="trustedContactName" type="text" required placeholder="e.g., Asha Pillai" class="rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="trusted-phone-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Trusted contact phone (optional)</label>
+            <input id="trusted-phone-input" name="trustedContactPhone" type="tel" placeholder="+91 98400 00000" class="rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="vendor-email-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Vendor email (optional — sends link only)</label>
+          <input id="vendor-email-input" name="vendorEmail" type="email" placeholder="accounts@example.com" class="rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+
+        <div id="created-link-box" hidden class="bg-surface-container-low border border-outline-variant rounded p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Form link ready</span>
+            <span id="created-link-text" class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">/form?case=V-8P2M4</span>
+          </div>
+          <button id="copy-link-btn" type="button" class="shrink-0 px-md py-xs rounded border border-outline-variant bg-surface-container-lowest hover:border-primary font-label text-label-md text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Copy link</span>
+          </button>
+        </div>
+
+        <div class="pt-md border-t border-outline-variant flex items-center justify-end gap-sm">
+          <button id="cancel-start-case-btn" type="button" class="px-md py-sm rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-lg text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create case &amp; link</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var caseDetails = {
+        'V-8M2P9': {
+          code: 'V-8M2P9 · INDIA',
+          name: 'Nilgiri Packaging Pvt Ltd',
+          contact: 'Trusted contact: Meera Krishnan · +91 98401 •••12',
+          statusText: 'Red flag',
+          statusDot: 'bg-danger',
+          statusTextClass: 'text-on-danger-container',
+          action: 'Call Meera Krishnan on the trusted number to confirm the bank account change before deciding.',
+          score: '12 / 14 passed',
+          lock: 'Locked (call needed)',
+          lockClass: 'text-on-danger-container',
+          evidence: [
+            ['Form bank account', '••••9082', 'font-mono text-mono-sm text-on-surface', 'mono-sm'],
+            ['Cancelled cheque', '••••4471 (mismatch)', 'font-mono text-mono-sm text-on-danger-container', 'mono-sm'],
+            ['GSTIN & PAN', 'Verified format', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        },
+        'V-5K1W3': {
+          code: 'V-5K1W3 · INDIA',
+          name: 'The copycat',
+          contact: 'No trusted contact on file',
+          statusText: 'Red flag',
+          statusDot: 'bg-danger',
+          statusTextClass: 'text-on-danger-container',
+          action: 'Reject with a written reason. A tax ID that belongs to an approved vendor can never be accepted.',
+          score: '11 / 14 passed',
+          lock: 'Locked permanently',
+          lockClass: 'text-on-danger-container',
+          evidence: [
+            ['Submitted GSTIN', '29AAACK4128L1Z5', 'font-mono text-mono-sm text-on-danger-container', 'mono-sm'],
+            ['Existing owner', 'Kaveri Textiles Pvt Ltd', 'font-body text-body-sm text-on-surface', 'body-sm'],
+            ['Trusted contact', 'Missing', 'font-label text-label-md text-on-danger-container', 'label-md']
+          ]
+        },
+        'V-9T4N2': {
+          code: 'V-9T4N2 · USA',
+          name: 'Cedar Point Supply LLC',
+          contact: 'Trusted contact: Nora Whitman',
+          statusText: 'Handed over',
+          statusDot: 'bg-danger',
+          statusTextClass: 'text-on-danger-container',
+          action: 'Reach out directly to Nora Whitman. Automated day-3 and day-7 reminders received no reply.',
+          score: '10 / 14 passed',
+          lock: 'Locked (W-9 missing)',
+          lockClass: 'text-on-danger-container',
+          evidence: [
+            ['W-9 signature', 'Missing', 'font-label text-label-md text-on-warning-container', 'label-md'],
+            ['EIN format', 'Verified', 'font-label text-label-md text-on-success-container', 'label-md'],
+            ['Reminders sent', 'Day 3 & Day 7', 'font-mono text-mono-sm text-on-surface-variant', 'mono-sm']
+          ]
+        },
+        'V-3R7K4': {
+          code: 'V-3R7K4 · INDIA',
+          name: 'Coromandel Tiles Pvt Ltd',
+          contact: 'Trusted contact: Asha Pillai',
+          statusText: 'Ready to approve',
+          statusDot: 'bg-success',
+          statusTextClass: 'text-on-success-container',
+          action: 'Confirm tax registration and bank account outside, then click Approve with a short reason.',
+          score: '14 / 14 passed',
+          lock: 'Ready to unlock',
+          lockClass: 'text-on-success-container',
+          evidence: [
+            ['GSTIN & PAN match', '100% agreement', 'font-label text-label-md text-on-success-container', 'label-md'],
+            ['Bank account', 'Matches cheque', 'font-label text-label-md text-on-success-container', 'label-md'],
+            ['Legal name', 'Matches all 3 papers', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        },
+        'V-4H6L1': {
+          code: 'V-4H6L1 · INDIA',
+          name: 'Saffron Home Foods Pvt Ltd',
+          contact: 'Trusted contact: Imran Sheikh',
+          statusText: 'Waiting on vendor',
+          statusDot: 'bg-warning',
+          statusTextClass: 'text-on-warning-container',
+          action: 'No action needed from you. Assistant sent 1 combined message asking for 3 missing papers.',
+          score: '9 / 14 passed',
+          lock: 'Locked (papers missing)',
+          lockClass: 'text-on-warning-container',
+          evidence: [
+            ['Missing papers', 'GST, PAN, bank letter', 'font-body text-body-sm text-on-warning-container', 'body-sm'],
+            ['Next reminder', 'Scheduled Day 3', 'font-mono text-mono-sm text-on-surface-variant', 'mono-sm'],
+            ['Form fields', 'Complete', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        },
+        'V-7Q3D8': {
+          code: 'V-7Q3D8 · USA',
+          name: 'Bluepeak Software Inc',
+          contact: 'Trusted contact: Jordan Ellis',
+          statusText: 'Waiting on vendor',
+          statusDot: 'bg-warning',
+          statusTextClass: 'text-on-warning-container',
+          action: 'Waiting for vendor to explain why a US entity is paid through an Indian bank account.',
+          score: '13 / 14 passed',
+          lock: 'Locked (amber flag)',
+          lockClass: 'text-on-warning-container',
+          evidence: [
+            ['Entity country', 'United States', 'font-body text-body-sm text-on-surface', 'body-sm'],
+            ['Bank country', 'India (mismatch)', 'font-label text-label-md text-on-warning-container', 'label-md'],
+            ['W-9 & EIN', 'Passed', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        },
+        'V-2C9F5': {
+          code: 'V-2C9F5 · INDIA',
+          name: 'Malwa Print House Pvt Ltd',
+          contact: 'Trusted contact: Rohan Verma',
+          statusText: 'Link sent',
+          statusDot: 'bg-outline',
+          statusTextClass: 'text-on-surface-variant',
+          action: 'Form link /form?case=V-2C9F5 sent. Waiting for the vendor to submit their papers.',
+          score: '0 / 14 passed',
+          lock: 'Locked (not submitted)',
+          lockClass: 'text-on-surface-variant',
+          evidence: [
+            ['Form status', 'Not opened yet', 'font-body text-body-sm text-on-surface-variant', 'body-sm'],
+            ['Trusted contact', 'On file', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        },
+        'V-6J8B4': {
+          code: 'V-6J8B4 · INDIA',
+          name: 'Meridian Paper Works Pvt Ltd',
+          contact: 'Trusted contact: Farah Qureshi',
+          statusText: 'On hold',
+          statusDot: 'bg-outline',
+          statusTextClass: 'text-on-surface-variant',
+          action: 'Resume reminders when company type is confirmed.',
+          score: '11 / 14 passed',
+          lock: 'Locked (on hold)',
+          lockClass: 'text-on-surface-variant',
+          evidence: [
+            ['Company type', 'Pending confirmation', 'font-label text-label-md text-on-warning-container', 'label-md'],
+            ['Auto-reminders', 'Paused', 'font-body text-body-sm text-on-surface-variant', 'body-sm']
+          ]
+        },
+        'V-1A4X7': {
+          code: 'V-1A4X7 · INDIA',
+          name: 'Kaveri Textiles Pvt Ltd',
+          contact: 'Trusted contact: Ravi Menon',
+          statusText: 'Approved',
+          statusDot: 'bg-success',
+          statusTextClass: 'text-on-success-container',
+          action: 'Completed. Vendor is approved and ready to pay.',
+          score: '14 / 14 passed',
+          lock: 'Approved',
+          lockClass: 'text-on-success-container',
+          evidence: [
+            ['All 14 checks', 'Passed', 'font-label text-label-md text-on-success-container', 'label-md'],
+            ['Decision', 'Approved with reason', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        },
+        'V-1B5Y8': {
+          code: 'V-1B5Y8 · USA',
+          name: 'Lakeshore Design LLC',
+          contact: 'Trusted contact: Dana Whitfield',
+          statusText: 'Approved',
+          statusDot: 'bg-success',
+          statusTextClass: 'text-on-success-container',
+          action: 'Completed. Vendor is approved and ready to pay.',
+          score: '14 / 14 passed',
+          lock: 'Approved',
+          lockClass: 'text-on-success-container',
+          evidence: [
+            ['All 14 checks', 'Passed', 'font-label text-label-md text-on-success-container', 'label-md'],
+            ['Decision', 'Approved with reason', 'font-label text-label-md text-on-success-container', 'label-md']
+          ]
+        }
+      };
+
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('search-input');
+      var sortSelect = document.getElementById('sort-select');
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var casesContainer = document.getElementById('cases-container');
+      var caseRows = Array.from(document.querySelectorAll('[data-case-row]'));
+      var emptyState = document.getElementById('empty-state');
+
+      function selectCase(code) {
+        var d = caseDetails[code];
+        if (!d) return;
+
+        caseRows.forEach(function (r) {
+          var isMatch = r.getAttribute('data-code') === code;
+          r.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            r.classList.add('bg-surface-container-low', 'border-primary');
+            r.classList.remove('border-transparent');
+          } else {
+            r.classList.remove('bg-surface-container-low', 'border-primary');
+            r.classList.add('border-transparent');
+          }
+        });
+
+        document.getElementById('inspector-code').textContent = d.code;
+        document.getElementById('inspector-name').textContent = d.name;
+        document.getElementById('inspector-contact').textContent = d.contact;
+        document.getElementById('inspector-action').textContent = d.action;
+        document.getElementById('inspector-score').textContent = d.score;
+        document.getElementById('inspector-open-link').setAttribute('href', '/vendor/' + code);
+
+        var dot = document.getElementById('inspector-status-dot');
+        dot.className = 'w-2 h-2 rounded-full ' + d.statusDot;
+        var statusEl = document.getElementById('inspector-status-text');
+        statusEl.className = 'font-label text-label-md ' + d.statusTextClass;
+        statusEl.textContent = d.statusText;
+
+        var lockEl = document.getElementById('inspector-lock');
+        lockEl.className = 'font-label text-label-md ' + d.lockClass;
+        lockEl.textContent = d.lock;
+
+        var evEl = document.getElementById('inspector-evidence');
+        evEl.innerHTML = d.evidence.map(function (c) {
+          return '<div class="px-md py-sm flex items-center justify-between gap-sm">' +
+            '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + c[0] + '</span>' +
+            '<span class="' + c[2] + '" data-design-text-token="' + c[3] + '">' + c[1] + '</span>' +
+            '</div>';
+        }).join('');
+      }
+
+      caseRows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          selectCase(row.getAttribute('data-code'));
+        });
+      });
+
+      function applyFilterAndSearch() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var visibleCount = 0;
+
+        caseRows.forEach(function (row) {
+          var groupKey = row.getAttribute('data-group');
+          var name = row.getAttribute('data-name').toLowerCase();
+          var code = row.getAttribute('data-code').toLowerCase();
+          var matchesFilter = activeFilter === 'all' || groupKey === activeFilter;
+          var matchesQuery = !query || name.indexOf(query) !== -1 || code.indexOf(query) !== -1;
+
+          if (matchesFilter && matchesQuery) {
+            row.hidden = false;
+            visibleCount += 1;
+          } else {
+            row.hidden = true;
+          }
+        });
+
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (t) {
+            t.classList.remove('border-primary', 'text-on-surface');
+            t.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          tab.classList.add('border-primary', 'text-on-surface');
+          tab.classList.remove('border-transparent', 'text-on-surface-variant');
+          applyFilterAndSearch();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilterAndSearch);
+
+      sortSelect.addEventListener('change', function () {
+        var mode = sortSelect.value;
+        var sorted = caseRows.slice().sort(function (a, b) {
+          if (mode === 'name') return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+          if (mode === 'code') return a.getAttribute('data-code').localeCompare(b.getAttribute('data-code'));
+          return Number(a.getAttribute('data-priority')) - Number(b.getAttribute('data-priority'));
+        });
+        sorted.forEach(function (r) { casesContainer.appendChild(r); });
+      });
+
+      // Start a case modal
+      var modal = document.getElementById('start-case-modal');
+      var openBtn = document.getElementById('open-start-case-btn');
+      var closeBtn = document.getElementById('close-start-case-btn');
+      var cancelBtn = document.getElementById('cancel-start-case-btn');
+      var form = document.getElementById('start-case-form');
+      var createdBox = document.getElementById('created-link-box');
+      var createdText = document.getElementById('created-link-text');
+      var copyBtn = document.getElementById('copy-link-btn');
+
+      function openModal() {
+        modal.hidden = false;
+        createdBox.hidden = true;
+        document.getElementById('vendor-name-input').focus();
+      }
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+        var code = 'V-';
+        for (var i = 0; i < 5; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        createdText.textContent = '/form?case=' + code;
+        createdBox.hidden = false;
+      });
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.origin + createdText.textContent);
+        }
+        copyBtn.querySelector('span').textContent = 'Copied';
+        setTimeout(function () {
+          copyBtn.querySelector('span').textContent = 'Copy link';
+        }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>

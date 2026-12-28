@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nilgiri Packaging Pvt Ltd (V-8M2P9) — Vendor Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Slim Left Navigation Rail (Identical Shell) -->
+  <aside class="w-52 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+    <div class="flex flex-col">
+      <!-- Brand Header -->
+      <div class="h-14 px-lg border-b border-outline-variant flex items-center justify-between">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="20" height="20" rx="4" fill="#111111"/>
+            <rect x="4" y="4" width="5" height="5" rx="1" fill="#FFFFFF"/>
+            <rect x="11" y="4" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.45"/>
+            <rect x="4" y="11" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.45"/>
+            <rect x="11" y="11" width="5" height="5" rx="1" fill="#FFFFFF"/>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Vendor Ops</span>
+        </a>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v1.0</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Primary navigation" class="px-md py-lg flex flex-col gap-xs">
+        <a href="../dashboard/Dashboard.html" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Vendors</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10</span>
+        </a>
+
+        <a href="../dashboard/Dashboard.html?group=you" aria-current="page" class="flex items-center justify-between px-sm py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Needs you</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4</span>
+        </a>
+
+        <a href="../dashboard/Dashboard.html?group=vendor" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Chasing</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3</span>
+        </a>
+
+        <a href="../dashboard/Dashboard.html?group=done" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Completed</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2</span>
+        </a>
+
+        <div class="my-sm border-t border-outline-variant"></div>
+
+        <a href="/lab" class="flex items-center justify-between px-sm py-sm rounded border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Test lab</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">↗</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Quiet Assistant Status -->
+    <div class="p-md border-t border-outline-variant flex flex-col gap-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Assistant active</span>
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+      </div>
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 checks · Demo data</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Contextual Detail Header -->
+    <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-xl flex items-center justify-between sticky top-0 z-20 shrink-0">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-xs text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span aria-hidden="true">←</span>
+          <span data-design-text-token="label-md">Vendors</span>
+        </a>
+        <span class="h-4 w-px bg-outline-variant shrink-0" aria-hidden="true"></span>
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Nilgiri Packaging Pvt Ltd</h1>
+        <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">V-8M2P9 · INDIA</span>
+        <span class="inline-flex items-center gap-xs shrink-0">
+          <span class="w-2 h-2 rounded-full bg-danger" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Red flag</span>
+        </span>
+      </div>
+
+      <button id="hold-btn" type="button" class="px-md py-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-md text-on-surface transition-colors duration-state-change shrink-0">
+        <span data-design-text-token="label-md">Put on hold</span>
+      </button>
+    </header>
+
+    <!-- Split Workspace: Evidence & 14 Checks (Left) + Decision Card (Right) -->
+    <main class="flex-1 min-h-0 flex">
+
+      <!-- Left Evidence & Checks Column -->
+      <div class="flex-1 min-w-0 bg-surface-container-lowest p-xl flex flex-col gap-xl">
+
+        <!-- Why It Stopped + Pictorial Bank Comparison -->
+        <section aria-label="Primary blocker" class="border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="px-lg py-md bg-danger-container border-b border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-2 h-2 rounded-full bg-danger shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-lg text-on-danger-container" data-design-text-token="label-lg">Bank account changed — call trusted contact before deciding</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-danger-container shrink-0" data-design-text-token="mono-sm">ROUND 1</span>
+          </div>
+
+          <div class="grid grid-cols-3 divide-x divide-outline-variant bg-surface-container-lowest">
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">FORM SUBMITTED</span>
+                <span class="font-mono text-title-md text-on-surface" data-design-text-token="title-md">••••9082</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">IFSC: HDFC0001420</span>
+              </div>
+              <svg width="44" height="32" viewBox="0 0 44 32" fill="none" aria-hidden="true" class="shrink-0">
+                <rect x="0.5" y="0.5" width="43" height="31" rx="3" fill="#FAF9F7" stroke="#E6E5E0"/>
+                <path d="M6 8h18M6 14h28" stroke="#7A7974" stroke-width="1.4" stroke-linecap="round"/>
+                <rect x="6" y="19" width="20" height="6" rx="1.5" fill="#111111" fill-opacity="0.08" stroke="#111111" stroke-opacity="0.3"/>
+                <path d="M9 22h14" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CANCELLED CHEQUE (OCR)</span>
+                <span class="font-mono text-title-md text-on-danger-container" data-design-text-token="title-md">••••4471</span>
+                <span class="font-body text-body-sm text-on-danger-container" data-design-text-token="body-sm">Does not match form</span>
+              </div>
+              <svg width="54" height="34" viewBox="0 0 54 34" fill="none" aria-hidden="true" class="shrink-0">
+                <rect x="0.5" y="0.5" width="53" height="33" rx="3" fill="#FDF0EE" stroke="#B9382C" stroke-opacity="0.45"/>
+                <path d="M6 7h14M6 12h24" stroke="#842118" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M8 26L28 8" stroke="#B9382C" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="26" y="19" width="21" height="9" rx="1.5" fill="#FFFFFF" stroke="#B9382C" stroke-width="1.2"/>
+                <path d="M29.5 23.5h14" stroke="#B9382C" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">TRUSTED CONTACT</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meera Krishnan</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">+91 98401 23412</span>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 text-on-surface" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 2.5h2.2l1 2.8-1.3 1.1a7.5 7.5 0 0 0 4.2 4.2l1.1-1.3 2.8 1v2.2a1.2 1.2 0 0 1-1.3 1.2A10.5 10.5 0 0 1 2.3 3.8 1.2 1.2 0 0 1 3.5 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fourteen Checks -->
+        <section aria-label="Fourteen automated checks" class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-baseline gap-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Fourteen checks</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">12 passed · 1 red · 1 amber</span>
+              </div>
+              <!-- Visual 14-check matrix bar -->
+              <div class="flex items-center gap-xs" aria-hidden="true">
+                <span class="w-4 h-1.5 rounded-sm bg-danger" title="01 Bank account match: Red flag"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-warning" title="02 Bank change call: Call needed"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+                <span class="w-4 h-1.5 rounded-sm bg-success"></span>
+              </div>
+            </div>
+
+            <div role="group" aria-label="Filter checks" class="flex items-center gap-xs bg-surface-container-low p-xs rounded border border-outline-variant">
+              <button type="button" data-check-filter="all" class="check-filter-btn px-sm py-xs rounded bg-surface-container-lowest text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">All 14</span>
+              </button>
+              <button type="button" data-check-filter="flagged" class="check-filter-btn px-sm py-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Flagged 2</span>
+              </button>
+              <button type="button" data-check-filter="passed" class="check-filter-btn px-sm py-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Passed 12</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="checks-list" class="border border-outline-variant rounded-md divide-y divide-outline-variant">
+            <div data-check-row data-state="flagged" class="px-lg py-md flex items-center justify-between gap-md bg-surface-container-low">
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">01 · Bank account match</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Form account (••••9082) differs from cancelled cheque (••••4471)</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-2 h-2 rounded-full bg-danger" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Red flag</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="flagged" class="px-lg py-md flex items-center justify-between gap-md bg-surface-container-low">
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">02 · Bank change call verification</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Confirm bank change by calling Meera Krishnan on trusted number</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Call needed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">03 · Legal name across form &amp; papers</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">Nilgiri Packaging Pvt Ltd</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">04 · Country &amp; bank currency</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">India · INR</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">05 · GSTIN format &amp; checksum</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">29AAACN8412K1Z3</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">06 · GSTIN state code</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">29 · Karnataka</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">07 · Duplicate tax ID check</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">Unique</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">08 · PAN format &amp; entity type</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">AAACN8412K · Company</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">09 · IFSC format</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">HDFC0001420</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+
+            <div data-check-row data-state="passed" class="px-lg py-sm flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">10–14 · Papers, OCR sharpness &amp; trusted contact</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">5/5 rules passed</span>
+              </div>
+              <span class="inline-flex items-center gap-xs shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Passed</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Papers & Message History Tabs -->
+        <section aria-label="Submitted papers and message history" class="flex flex-col gap-md">
+          <div class="border-b border-outline-variant flex items-center gap-lg">
+            <button type="button" data-detail-tab="papers" class="detail-tab py-sm border-b-2 border-primary text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Papers &amp; extracted fields (3)</span>
+            </button>
+            <button type="button" data-detail-tab="messages" class="detail-tab py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Vendor messages (1)</span>
+            </button>
+          </div>
+
+          <div id="tab-papers" class="grid grid-cols-3 gap-md">
+            <div class="border border-outline-variant rounded-md overflow-hidden flex flex-col bg-surface-container-lowest">
+              <div class="h-20 bg-surface border-b border-outline-variant flex items-center justify-center p-sm relative">
+                <svg width="88" height="58" viewBox="0 0 88 58" fill="none" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="87" height="57" rx="3" fill="#FFFFFF" stroke="#E6E5E0"/>
+                  <rect x="8" y="8" width="20" height="4" rx="1" fill="#111111"/>
+                  <circle cx="72" cy="14" r="6" fill="#ECF7F1" stroke="#16794F" stroke-width="1"/>
+                  <path d="M69.5 14l1.5 1.5 3.5-3.5" stroke="#16794F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8 20h46M8 27h38" stroke="#EAE9E4" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="8" y="36" width="54" height="11" rx="2" fill="#ECF7F1" stroke="#16794F" stroke-opacity="0.4"/>
+                  <path d="M13 41.5h44" stroke="#16794F" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GST Certificate</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">29AAACN8412K1Z3</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PDF text · 100% read</span>
+              </div>
+            </div>
+
+            <div class="border border-outline-variant rounded-md overflow-hidden flex flex-col bg-surface-container-lowest">
+              <div class="h-20 bg-surface border-b border-outline-variant flex items-center justify-center p-sm relative">
+                <svg width="88" height="58" viewBox="0 0 88 58" fill="none" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="87" height="57" rx="3" fill="#FFFFFF" stroke="#E6E5E0"/>
+                  <rect x="8" y="9" width="16" height="20" rx="2" fill="#F4F3F0" stroke="#E6E5E0"/>
+                  <circle cx="16" cy="16" r="3" fill="#7A7974" fill-opacity="0.4"/>
+                  <path d="M11 25c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="#7A7974" stroke-opacity="0.4" stroke-width="1.2"/>
+                  <path d="M31 12h44M31 19h32M31 26h38" stroke="#EAE9E4" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="8" y="36" width="46" height="11" rx="2" fill="#ECF7F1" stroke="#16794F" stroke-opacity="0.4"/>
+                  <path d="M13 41.5h36" stroke="#16794F" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">PAN Card</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">AAACN8412K</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">OCR · 97% confidence</span>
+              </div>
+            </div>
+
+            <div class="border border-danger/40 rounded-md overflow-hidden flex flex-col bg-surface-container-lowest">
+              <div class="h-20 bg-danger-container/50 border-b border-danger/20 flex items-center justify-center p-sm relative">
+                <svg width="96" height="58" viewBox="0 0 96 58" fill="none" aria-hidden="true">
+                  <rect x="0.5" y="0.5" width="95" height="57" rx="3" fill="#FFFFFF" stroke="#B9382C" stroke-opacity="0.4"/>
+                  <path d="M8 12h26M8 19h52" stroke="#EAE9E4" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M14 48L46 14" stroke="#B9382C" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="44" y="34" width="42" height="13" rx="2" fill="#FDF0EE" stroke="#B9382C" stroke-width="1.2"/>
+                  <path d="M50 40.5h30" stroke="#B9382C" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cancelled Cheque</span>
+                <span class="font-mono text-mono-sm text-on-danger-container" data-design-text-token="mono-sm">Acct ••••4471</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">OCR · Mismatches form</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-messages" hidden class="border border-outline-variant rounded-md p-md flex flex-col gap-xs bg-surface">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Assistant → Vendor (Fixed notice)</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Today 09:42</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">"Thank you. Your submission is under review by our team. We will follow up if anything else is needed." (Red-flag reason and account numbers hidden.)</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Sticky Decision Card -->
+      <aside aria-label="Decision card" class="w-[380px] shrink-0 border-l border-outline-variant bg-surface p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Decision</h2>
+            <span class="inline-flex items-center gap-xs text-on-danger-container">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span id="lock-badge" class="font-mono text-mono-sm text-on-danger-container" data-design-text-token="mono-sm">APPROVE LOCKED</span>
+            </span>
+          </div>
+
+          <!-- Required Outside Confirmations -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+            <label class="px-md py-md flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" class="confirm-check mt-xs rounded border-outline text-primary focus:ring-primary">
+              <span class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tax registration confirmed</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Checked GSTIN 29AAACN8412K1Z3</span>
+              </span>
+            </label>
+
+            <label class="px-md py-md flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" class="confirm-check mt-xs rounded border-outline text-primary focus:ring-primary">
+              <span class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bank account confirmed</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Verified which account to pay</span>
+              </span>
+            </label>
+
+            <label class="px-md py-md flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" class="confirm-check mt-xs rounded border-outline text-primary focus:ring-primary">
+              <span class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Called trusted contact</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Spoke with Meera Krishnan (+91 98401 23412)</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Required Reason -->
+          <div class="flex flex-col gap-xs">
+            <label for="decision-reason" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Decision reason (required)</label>
+            <textarea
+              id="decision-reason"
+              rows="3"
+              placeholder="Write what you confirmed or why you are rejecting…"
+              class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            ></textarea>
+          </div>
+
+          <p id="lock-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Complete all 3 confirmations and enter a reason to unlock Approve.</p>
+          <div id="decision-result" hidden class="bg-success-container border border-outline-variant rounded-md p-md">
+            <span id="decision-result-text" class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Case approved and recorded.</span>
+          </div>
+        </div>
+
+        <!-- Approve / Reject Actions -->
+        <div class="pt-md border-t border-outline-variant flex flex-col gap-sm">
+          <button
+            id="approve-btn"
+            type="button"
+            disabled
+            class="w-full px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg opacity-40 cursor-not-allowed transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Approve vendor</span>
+          </button>
+
+          <button
+            id="reject-btn"
+            type="button"
+            disabled
+            class="w-full px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-danger-container font-label text-label-lg opacity-50 cursor-not-allowed transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Reject vendor</span>
+          </button>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Check filter pills
+      var checkBtns = document.querySelectorAll('.check-filter-btn');
+      var checkRows = document.querySelectorAll('[data-check-row]');
+
+      checkBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-check-filter');
+          checkBtns.forEach(function (b) {
+            b.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          btn.classList.remove('text-on-surface-variant');
+
+          checkRows.forEach(function (r) {
+            var state = r.getAttribute('data-state');
+            r.hidden = filter !== 'all' && state !== filter;
+          });
+        });
+      });
+
+      // Detail tabs (Papers vs Messages)
+      var detailTabs = document.querySelectorAll('.detail-tab');
+      var tabPapers = document.getElementById('tab-papers');
+      var tabMessages = document.getElementById('tab-messages');
+
+      detailTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-detail-tab');
+          detailTabs.forEach(function (t) {
+            t.classList.remove('border-primary', 'text-on-surface');
+            t.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          tab.classList.add('border-primary', 'text-on-surface');
+          tab.classList.remove('border-transparent', 'text-on-surface-variant');
+
+          tabPapers.hidden = target !== 'papers';
+          tabMessages.hidden = target !== 'messages';
+        });
+      });
+
+      // Interactive Approve Lock
+      var checks = Array.from(document.querySelectorAll('.confirm-check'));
+      var reasonInput = document.getElementById('decision-reason');
+      var approveBtn = document.getElementById('approve-btn');
+      var rejectBtn = document.getElementById('reject-btn');
+      var lockBadge = document.getElementById('lock-badge');
+      var lockHint = document.getElementById('lock-hint');
+      var resultBox = document.getElementById('decision-result');
+      var resultText = document.getElementById('decision-result-text');
+
+      function updateLockState() {
+        var allChecked = checks.every(function (c) { return c.checked; });
+        var hasReason = (reasonInput.value || '').trim().length > 0;
+
+        if (hasReason) {
+          rejectBtn.disabled = false;
+          rejectBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          rejectBtn.classList.add('hover:bg-danger-container');
+        } else {
+          rejectBtn.disabled = true;
+          rejectBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          rejectBtn.classList.remove('hover:bg-danger-container');
+        }
+
+        if (allChecked && hasReason) {
+          approveBtn.disabled = false;
+          approveBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+          approveBtn.classList.add('hover:bg-primary-hover');
+          lockBadge.textContent = 'READY TO APPROVE';
+          lockBadge.className = 'font-mono text-mono-sm text-on-success-container';
+          lockHint.textContent = 'All confirmations and reason provided.';
+        } else {
+          approveBtn.disabled = true;
+          approveBtn.classList.add('opacity-40', 'cursor-not-allowed');
+          approveBtn.classList.remove('hover:bg-primary-hover');
+          lockBadge.textContent = 'APPROVE LOCKED';
+          lockBadge.className = 'font-mono text-mono-sm text-on-danger-container';
+          lockHint.textContent = 'Complete all 3 confirmations and enter a reason to unlock Approve.';
+        }
+      }
+
+      checks.forEach(function (c) { c.addEventListener('change', updateLockState); });
+      reasonInput.addEventListener('input', updateLockState);
+
+      approveBtn.addEventListener('click', function () {
+        resultBox.hidden = false;
+        resultBox.className = 'bg-success-container border border-outline-variant rounded-md p-md';
+        resultText.className = 'font-label text-label-md text-on-success-container';
+        resultText.textContent = 'Approved and recorded in audit trail.';
+      });
+
+      rejectBtn.addEventListener('click', function () {
+        resultBox.hidden = false;
+        resultBox.className = 'bg-danger-container border border-outline-variant rounded-md p-md';
+        resultText.className = 'font-label text-label-md text-on-danger-container';
+        resultText.textContent = 'Rejected with reason and recorded in audit trail.';
+      });
+    })();
+  </script>
+</body>
+</html>

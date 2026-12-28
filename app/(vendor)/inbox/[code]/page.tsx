@@ -41,6 +41,7 @@ async function Inbox({ params }: { params: Promise<{ code: string }> }) {
     <div className="stack">
       <AutoRefresh seconds={4} />
       <div className="sheet pad">
+        <p className="eyebrow">Vendor inbox</p>
         <h1>{v.name ?? "Your vendor setup"}</h1>
         <p className="small" style={{ marginTop: 6 }}>
           Case {v.code}. Messages from our assistant appear here, with any questions you asked in the form. Reply here, not in a new form.

@@ -6,7 +6,8 @@ import { samplePapers, sha256 } from "@/lib/samples/papers";
 
 /**
  * A file from our sample collection is recognised by a fingerprint of its contents (never its name, which anyone can change),
- * and its stored data is filled in, in live mode too, without Gemini. The fourteen checks then run on it as on any paper.
+ * and its stored data is filled in, in live mode too. Since 28 Dec 2026 (the user's choice) it is not read at all: no PDF text,
+ * no OCR, no Gemini. The fourteen checks then run on it as on any paper.
  */
 afterAll(stopOcr);
 
@@ -29,10 +30,12 @@ describe("a file from our collection, in live mode", { timeout: 120_000 }, () =>
     expect(out.reading).toEqual(p.reading);
     expect(out.note).toMatch(/Saved reading/);
   });
-  it("a paper plain code reads right keeps its real reading", async () => {
+  it("a known paper plain code could read is still not read: its stored fields are used at once", async () => {
     const { p, out } = await read("coromandel/cheque.pdf");
-    expect(out.saved).toBe(false);
-    expect(out.reading?.fields).toEqual(p.reading?.fields);
+    expect(out.saved).toBe(true);
+    expect(out.model).toBeNull();
+    expect(out.reading).toEqual(p.reading);
+    expect(out.note).toMatch(/not read by OCR or AI/);
   });
   it("every sample paper ends with its stored data or an identical reading, and Gemini is never asked", async () => {
     asked = 0;

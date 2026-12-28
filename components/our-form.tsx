@@ -84,7 +84,7 @@ export function OurForm({
   const [doubt, setDoubt] = useState<
     Partial<Record<Kind, { file: File; s: Sharpness }>>
   >({});
-  const [left, setLeft] = useState<{ n: number; text: string }[] | null>(null);
+  const [left, setLeft] = useState<{ n: number; text: string; missing?: boolean }[] | null>(null);
   const [err, setErr] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
@@ -128,7 +128,7 @@ export function OurForm({
         ids,
         name: company || null,
       });
-      if (out.ok) setLeft(out.body.left as { n: number; text: string }[]);
+      if (out.ok) setLeft(out.body.left as { n: number; text: string; missing?: boolean }[]);
     }, 500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(a), ids.join(","), company]);
@@ -236,7 +236,14 @@ export function OurForm({
     );
   };
 
-  const send = async () => {
+  // What is left, split in two by the server (isMissing in lib/draft.ts): papers or answers still missing, and things that
+  // do not match. The words are the checks' own, the same ones the vendor would get in a message: no account number or tax ID.
+  // A box with a note under it must be fixed first, so "Send anyway" shows only when every box is fine.
+  const missing = (left ?? []).filter((x) => x.missing);
+  const clash = (left ?? []).filter((x) => !x.missing);
+  const force = !reading && clash.length > 0 && !fieldProblems.length;
+
+  const send = async (forced = false) => {
     if (reading) return;
     setErr("");
     setTried(true);
@@ -252,6 +259,7 @@ export function OurForm({
       ids,
       draft,
       email,
+      forced,
     });
     setSending(false);
     if (!out.ok) return setErr(out.error);
@@ -287,6 +295,7 @@ export function OurForm({
     <div className="withchat">
       <div className="stack">
         <div className="sheet pad">
+          <p className="eyebrow">Vendor submission</p>
           <h1>Set up {company.trim() || "your company"} as a vendor</h1>
           <p style={{ marginTop: 6, color: "var(--ink2)" }}>
             Answer a few questions and add your papers. We read the papers and
@@ -499,31 +508,47 @@ export function OurForm({
                 ? `${left.length} ${left.length === 1 ? "thing" : "things"} left`
                 : "Everything is here"}
           </h2>
-          {!reading && left && left.length > 0 && (
+          {!reading && missing.length > 0 && (
             <ul className="left">
-              {left.map((x, i) => (
+              {missing.map((x, i) => (
                 <li key={i}>{x.text}</li>
               ))}
             </ul>
+          )}
+          {!reading && clash.length > 0 && (
+            <div className="clash" role="alert">
+              <h3>
+                <Icon name="alert" />
+                {clash.length === 1 ? "Something does not match" : `${clash.length} things do not match`}
+              </h3>
+              <ul>
+                {clash.map((x, i) => (
+                  <li key={i}>{x.text}</li>
+                ))}
+              </ul>
+              <p>Fix them above and this note clears by itself. If you are sure your papers are right, you can send anyway, and we will ask you about these in your messages.</p>
+            </div>
           )}
           <div
             className="fr"
             style={{ marginTop: 14, justifyContent: "flex-start" }}
           >
             <button
-              className="btn main"
-              onClick={send}
+              className={`btn main${force ? " force" : ""}`}
+              onClick={() => send(force)}
               aria-disabled={reading || sending}
               disabled={sending}
             >
-              {sending ? "Sending…" : "Send my form"}
+              {sending ? "Sending…" : force ? "Send anyway" : "Send my form"}
             </button>
             <span className="small">
               {reading
                 ? "One moment"
-                : left?.length
-                  ? "You can send it now. We'll ask you for the rest."
-                  : "Ready to send."}
+                : clash.length
+                  ? "Or fix the papers above first."
+                  : left?.length
+                    ? "You can send it now. We'll ask you for the rest."
+                    : "Ready to send."}
             </span>
           </div>
           <p className="err" aria-live="polite">

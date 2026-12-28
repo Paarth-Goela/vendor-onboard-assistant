@@ -8,6 +8,8 @@ import { receive, type IncomingFile } from "@/lib/intake";
 import { addHistory, addMessage, createCase, getCase, papersFor, type CaseRow } from "@/lib/store";
 import { APPROVED } from "@/lib/ai/write-message";
 import { checkInput } from "@/lib/run";
+import { seedReference } from "@/lib/reference";
+import { seedSampleKnown } from "@/lib/known-papers";
 
 /**
  * The test lab. Everything here goes through the same intake, reading and checks as a real form.
@@ -291,6 +293,10 @@ export async function reset() {
   await db`delete from papers where case_id is null`;
   await db`delete from messages where case_id is null`; // chat questions from forms that were never sent
   await db`delete from google_parts`;
+  // The built-in data in the database: banks and state codes are added if missing, and our sample papers are
+  // copied into known papers again. Papers a tester added in the test lab are kept, like saved tests.
+  await seedReference();
+  await seedSampleKnown();
   for (const v of SAMPLES.filter((x) => x.history)) await seedHistory(v);
 }
 

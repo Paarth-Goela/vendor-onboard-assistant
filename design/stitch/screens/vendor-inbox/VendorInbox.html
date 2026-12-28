@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Inbox (V-4H6L1) — Vendor Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Vendor Inbox Top Bar (Same Task-Flow Shell as VendorForm) -->
+  <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-xl flex items-center justify-between sticky top-0 z-20 shrink-0">
+    <div class="flex items-center gap-md">
+      <div class="flex items-center gap-sm">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0">
+          <rect width="20" height="20" rx="4" fill="#111111"/>
+          <rect x="4" y="4" width="5" height="5" rx="1" fill="#FFFFFF"/>
+          <rect x="11" y="4" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.45"/>
+          <rect x="4" y="11" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.45"/>
+          <rect x="11" y="11" width="5" height="5" rx="1" fill="#FFFFFF"/>
+        </svg>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Vendor Onboarding</span>
+      </div>
+      <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+      <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CASE V-4H6L1 · SAFFRON HOME FOODS</span>
+      <span class="inline-flex items-center gap-xs">
+        <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+        <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Waiting on you</span>
+      </span>
+    </div>
+
+    <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-sm py-xs rounded" data-design-text-token="mono-sm">Demo only · Use made-up details</span>
+  </header>
+
+  <!-- Main Two-Column Layout -->
+  <main class="flex-1 min-h-0 flex">
+
+    <!-- Left Thread & Reply Form -->
+    <div class="flex-1 min-w-0 bg-surface-container-lowest p-xl flex justify-center">
+      <div class="w-full max-w-2xl flex flex-col gap-xl">
+
+        <!-- Title + Visual Progress Stepper -->
+        <div class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Three papers still needed</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Add the missing papers below and press Send. We will check everything again right away.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-sm pt-xs">
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-success"></div>
+              <span class="font-mono text-mono-sm text-on-success-container" data-design-text-token="mono-sm">01 · Form received</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-warning"></div>
+              <span class="font-mono text-mono-sm text-on-warning-container" data-design-text-token="mono-sm">02 · 3 papers needed</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-surface-container border border-outline-variant"></div>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">03 · Re-check</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Thread -->
+        <div id="inbox-thread" class="flex flex-col gap-md">
+          <article class="bg-surface border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor" fill-opacity="0.45"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor" fill-opacity="0.45"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg>
+                </span>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Onboarding assistant</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Yesterday 16:12</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Hi Imran, thank you for submitting your form for Saffron Home Foods Pvt Ltd. Before we can finish reviewing your details, please send these three items:</p>
+            <ul class="flex flex-col gap-xs pl-md list-disc font-body text-body-sm text-on-surface-variant">
+              <li><span data-design-text-token="body-sm">Your GST registration certificate (PDF or clear photo)</span></li>
+              <li><span data-design-text-token="body-sm">Your company PAN card (clear photo)</span></li>
+              <li><span data-design-text-token="body-sm">A cancelled cheque or bank letter</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Missing Papers Upload Checklist -->
+        <form id="reply-form" class="flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ADD MISSING PAPERS</span>
+
+            <div class="border border-outline-variant rounded-md divide-y divide-outline-variant">
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <svg width="32" height="38" viewBox="0 0 32 38" fill="none" aria-hidden="true" class="shrink-0">
+                    <rect x="0.5" y="0.5" width="31" height="37" rx="3" fill="#FAF9F7" stroke="#E6E5E0"/>
+                    <path d="M7 10h18M7 16h12M7 22h16" stroke="#7A7974" stroke-width="1.4" stroke-linecap="round"/>
+                    <rect x="7" y="27" width="14" height="4" rx="1" fill="#EAE9E4"/>
+                  </svg>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GST certificate</span>
+                    <span class="attach-status font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Not attached yet</span>
+                  </div>
+                </div>
+                <button type="button" data-file="gst_saffron.pdf" class="attach-btn px-md py-xs rounded border border-outline-variant bg-surface-container-lowest hover:border-primary font-label text-label-md text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Attach file</span>
+                </button>
+              </div>
+
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <svg width="32" height="38" viewBox="0 0 32 38" fill="none" aria-hidden="true" class="shrink-0">
+                    <rect x="0.5" y="0.5" width="31" height="37" rx="3" fill="#FAF9F7" stroke="#E6E5E0"/>
+                    <rect x="6" y="8" width="8" height="10" rx="1.5" fill="#EAE9E4"/>
+                    <path d="M17 10h8M17 15h6M6 23h19M6 28h12" stroke="#7A7974" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">PAN card</span>
+                    <span class="attach-status font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Not attached yet</span>
+                  </div>
+                </div>
+                <button type="button" data-file="pan_saffron.jpg" class="attach-btn px-md py-xs rounded border border-outline-variant bg-surface-container-lowest hover:border-primary font-label text-label-md text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Attach file</span>
+                </button>
+              </div>
+
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <svg width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true" class="shrink-0">
+                    <rect x="0.5" y="0.5" width="35" height="27" rx="3" fill="#FAF9F7" stroke="#E6E5E0"/>
+                    <path d="M5 8h12M5 13h20" stroke="#7A7974" stroke-width="1.4" stroke-linecap="round"/>
+                    <rect x="18" y="18" width="12" height="5" rx="1" fill="#EAE9E4"/>
+                  </svg>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cancelled cheque or bank letter</span>
+                    <span class="attach-status font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Not attached yet</span>
+                  </div>
+                </div>
+                <button type="button" data-file="cheque_saffron.jpg" class="attach-btn px-md py-xs rounded border border-outline-variant bg-surface-container-lowest hover:border-primary font-label text-label-md text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Attach file</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div class="flex flex-col gap-xs">
+            <label for="reply-note" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reply note (optional)</label>
+            <textarea id="reply-note" rows="3" placeholder="Add any context for our team…" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-md">
+            <span id="reply-status" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Next automatic reminder in 2 days.</span>
+            <button type="submit" class="px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Send reply →</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Right Summary Panel (No internal check scores or sensitive data leaked) -->
+    <aside aria-label="Submitted details summary" class="w-[360px] shrink-0 border-l border-outline-variant bg-surface p-xl flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ON FILE</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Your submission</h2>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Company</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Saffron Home Foods Pvt Ltd</span>
+          </div>
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Country</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">India</span>
+          </div>
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Contact</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Imran Sheikh</span>
+          </div>
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Form sent</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Yesterday 16:10</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">Need to update your form instead? <a href="../vendor-form/VendorForm.html" class="text-on-surface underline hover:text-primary">Open your form</a>.</p>
+    </aside>
+
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.attach-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.parentElement;
+          var status = row.querySelector('.attach-status');
+          var fileName = btn.getAttribute('data-file');
+          status.textContent = 'Attached: ' + fileName;
+          status.className = 'attach-status font-mono text-mono-sm text-on-success-container';
+          btn.querySelector('span').textContent = 'Attached';
+          btn.classList.add('border-success', 'text-on-success-container');
+        });
+      });
+
+      document.getElementById('reply-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var note = (document.getElementById('reply-note').value || '').trim();
+        var thread = document.getElementById('inbox-thread');
+        var replyCard = document.createElement('article');
+        replyCard.className = 'bg-surface-container-low border border-outline-variant rounded-md p-lg flex flex-col gap-xs';
+        replyCard.innerHTML = '<div class="flex items-center justify-between">' +
+          '<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">You (Imran Sheikh)</span>' +
+          '<span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Just now</span>' +
+          '</div>' +
+          '<p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">' + (note || 'Attached requested papers.') + '</p>';
+        thread.appendChild(replyCard);
+
+        var s = document.getElementById('reply-status');
+        s.textContent = 'Reply sent! Re-reading papers and running checks…';
+        s.className = 'font-label text-label-md text-on-success-container';
+      });
+    })();
+  </script>
+</body>
+</html>

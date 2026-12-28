@@ -1,0 +1,727 @@
+[
+  {
+    "file": "01_india/invalid/Meridian_company_type_mismatch_GST.pdf",
+    "sha256": "ad52f4893c8b973eac405ab6c02255ebdf00a8316a64fb934bdeaf851c259417",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Meridian Paper Works Pvt Ltd",
+        "tradeName": null,
+        "gstin": "29XXXXX0000X1X0",
+        "state": "Karnataka",
+        "businessType": "Partnership"
+      }
+    }
+  },
+  {
+    "file": "01_india/invalid/Nilgiri_changed_bank_account.pdf",
+    "sha256": "47b837085bf86c5a76192d1fd2570f1ebf32c29e73b397fae28e0e05803c4df6",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Nilgiri Packaging Pvt Ltd",
+        "accountNumber": "000000000499",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/invalid/Nilgiri_state_code_mismatch_GST.pdf",
+    "sha256": "841540f3ccdc2aa51833e8680a853b07074866e91bb185dd806999b4919713eb",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Nilgiri Packaging Pvt Ltd",
+        "tradeName": null,
+        "gstin": "27WWWWW0000W1W0",
+        "state": "Tamil Nadu",
+        "businessType": null
+      }
+    }
+  },
+  {
+    "file": "01_india/invalid/Saffron_bank_brand_name_mismatch.pdf",
+    "sha256": "9fac102d30ed3cf55ef91a441dc194f8e8cab18e8851bdf34907ba151d6c7960",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "SAFFRON KITCHEN - BRAND NAME",
+        "accountNumber": "000000000202",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/invalid/Saffron_wrong_document_electricity_bill.pdf",
+    "sha256": "90ea2fc017b33027c06ddc08c768715fbd09c3fb1b53ed38136ccef84b12ea8a",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "other",
+      "about": "An electricity bill",
+      "readable": true,
+      "fields": {}
+    }
+  },
+  {
+    "file": "01_india/invalid/damaged_unreadable_placeholder.pdf",
+    "sha256": "10f4a0b1ec53802ba856f8e6f602f9c04fb8a0ba396bd40ed8ebd4e1b3b8a3da",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card that cannot be read",
+      "readable": false,
+      "fields": {
+        "name": null,
+        "pan": null
+      },
+      "unclear": [
+        "name",
+        "pan"
+      ]
+    }
+  },
+  {
+    "file": "01_india/valid/Coromandel_Tiles_Pvt_Ltd_BANK_LETTER.pdf",
+    "sha256": "906c36fe24764d36eec180d1baca9dc05ed6fe9c13632c82fb24f5fd1c44b5eb",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Coromandel Tiles Pvt Ltd",
+        "accountNumber": "000000000101",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Coromandel_Tiles_Pvt_Ltd_GST_REG06.pdf",
+    "sha256": "cfd8108490c158a70fdc7bacff110d166dbfdbc0c4ca62ac76cb3622843ee7d7",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Coromandel Tiles Pvt Ltd",
+        "tradeName": "Coromandel Tiles Pvt Ltd",
+        "gstin": "27ZZZZZ0000Z1Z0",
+        "state": "Maharashtra",
+        "businessType": "Private Limited Company"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Coromandel_Tiles_Pvt_Ltd_PAN.pdf",
+    "sha256": "2ca25272995506c7af8256ddc01f4275a96b6b7795d034377c0759c1bd9453da",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Coromandel Tiles Pvt Ltd",
+        "pan": "ZZZZZ0000Z"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Kaveri_Textiles_Pvt_Ltd_BANK_LETTER.pdf",
+    "sha256": "c117707caa1f0a4f8407d89b44fbbef9ac85f9ac495799f03ae63e3977f57c3c",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Kaveri Textiles Pvt Ltd",
+        "accountNumber": "000000000505",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Kaveri_Textiles_Pvt_Ltd_GST_REG06.pdf",
+    "sha256": "aa02911b7b960e572cb714dfcd6fac08616c18d9cf96395597931d4716c967d4",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Kaveri Textiles Pvt Ltd",
+        "tradeName": "Kaveri Textiles Pvt Ltd",
+        "gstin": "27VVVVV0000V1V0",
+        "state": "Maharashtra",
+        "businessType": "Private Limited Company"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Kaveri_Textiles_Pvt_Ltd_PAN.pdf",
+    "sha256": "620774c0d6177997f3fa7e0d9f6254dc74eb6d559abeb1424db906cde3090bd3",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Kaveri Textiles Pvt Ltd",
+        "pan": "VVVVV0000V"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Meridian_Paper_Works_Pvt_Ltd_BANK_LETTER.pdf",
+    "sha256": "e57e871e69d81e0ee121668e3e73e51e988ff45640f43b46e242c93c4f9472e2",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Meridian Paper Works Pvt Ltd",
+        "accountNumber": "000000000303",
+        "bank": "SAMPLE COOPERATIVE BANK",
+        "ifsc": "SAMP0000002",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Meridian_Paper_Works_Pvt_Ltd_GST_REG06.pdf",
+    "sha256": "a7db5c9bd080bb08fae43d14cf783fc883d764d5a316b865f5327ed8014fe325",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Meridian Paper Works Pvt Ltd",
+        "tradeName": "Meridian Paper Works Pvt Ltd",
+        "gstin": "29XXXXX0000X1X0",
+        "state": "Karnataka",
+        "businessType": "Private Limited Company"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Meridian_Paper_Works_Pvt_Ltd_PAN.pdf",
+    "sha256": "4da8cf8113abfe40f8ef0ed4f082f7d1c23be4d05dbeadd664d62a3d391c3c04",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Meridian Paper Works Pvt Ltd",
+        "pan": "XXXXX0000X"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Nilgiri_Packaging_Pvt_Ltd_BANK_LETTER.pdf",
+    "sha256": "938e83fa402a0f619770bab40678b4c97ecb6bde5e6e2da06ad048ede60c64a9",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Nilgiri Packaging Pvt Ltd",
+        "accountNumber": "000000000404",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Nilgiri_Packaging_Pvt_Ltd_GST_REG06.pdf",
+    "sha256": "365322f7f4cff32dd3143e3dd4a4bd4fc14ed28f0c324a7055e5d29e177be952",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Nilgiri Packaging Pvt Ltd",
+        "tradeName": "Nilgiri Packaging Pvt Ltd",
+        "gstin": "33WWWWW0000W1W0",
+        "state": "Tamil Nadu",
+        "businessType": "Private Limited Company"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Nilgiri_Packaging_Pvt_Ltd_PAN.pdf",
+    "sha256": "ec6fa3bc270a47a86ed8ad00db28bab3c6cbc57df195017c9e037398ee46d581",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Nilgiri Packaging Pvt Ltd",
+        "pan": "WWWWW0000W"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Saffron_Home_Foods_Pvt_Ltd_BANK_LETTER.pdf",
+    "sha256": "3b9021112d90fa587442488d56cd33c5587dd098e9f1a1cdb168825c06eca006",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Saffron Home Foods Pvt Ltd",
+        "accountNumber": "000000000202",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Saffron_Home_Foods_Pvt_Ltd_GST_REG06.pdf",
+    "sha256": "7aa507b8f28a16e5cd2d7c78c22e74949fa57be3035b3d202425e767c0d1f280",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Saffron Home Foods Pvt Ltd",
+        "tradeName": "Saffron Home Foods Pvt Ltd",
+        "gstin": "27YYYYY0000Y1Y0",
+        "state": "Maharashtra",
+        "businessType": "Private Limited Company"
+      }
+    }
+  },
+  {
+    "file": "01_india/valid/Saffron_Home_Foods_Pvt_Ltd_PAN.pdf",
+    "sha256": "9c55bdd3e1666580f956555c4c49249f7d3f6c9d3751318a7c48b564402e656d",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Saffron Home Foods Pvt Ltd",
+        "pan": "YYYYY0000Y"
+      }
+    }
+  },
+  {
+    "file": "02_usa/invalid/Harbor_Lane_Studio_LLC_VOIDED_CHECK.pdf",
+    "sha256": "35c25403203808665db96279fd0704f61094faa759d9706a17474dcc574781d3",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "voided_check",
+      "about": "A voided check",
+      "readable": true,
+      "fields": {
+        "accountName": "Harbor Lane Studio LLC",
+        "accountNumber": "000000000601",
+        "bank": "SAMPLE US BANK",
+        "ifsc": null,
+        "routing": "000000000"
+      }
+    }
+  },
+  {
+    "file": "02_usa/invalid/Harbor_Lane_Studio_LLC_W9.pdf",
+    "sha256": "abfdf09bbc3bfee2eca317ca8918d330928059907809cc1b8a75e5b3f9b1fea5",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Harbor Lane Studio LLC",
+        "businessName": null,
+        "ein": "00-0000000",
+        "taxType": "Partnership",
+        "signed": false,
+        "date": null
+      }
+    }
+  },
+  {
+    "file": "02_usa/invalid/Harbor_changed_bank_details.pdf",
+    "sha256": "6ff7c39075e7d7566e39ecbbd482a1ddcb067c74afd20a2889138a047d57554a",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Harbor Lane Studio LLC",
+        "accountNumber": "000000000699",
+        "bank": "SAMPLE US BANK",
+        "ifsc": null,
+        "routing": "000000000"
+      }
+    }
+  },
+  {
+    "file": "02_usa/invalid/unreadable_W9_fixture.pdf",
+    "sha256": "d113e901d464234c039a642aeb055c2a522b5632ad0d10ab9dd9f382fc73940f",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Harbor Lane Studio LLC",
+        "businessName": null,
+        "ein": null,
+        "taxType": null,
+        "date": null,
+        "signed": null
+      },
+      "unclear": [
+        "ein",
+        "taxType",
+        "date"
+      ]
+    }
+  },
+  {
+    "file": "02_usa/valid/Cedar_Point_Supply_LLC_VOIDED_CHECK.pdf",
+    "sha256": "61b1a4cb4fccec1a5f91fd0f0b295a0726c062d1d215fdbfad7d59d902086f03",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "voided_check",
+      "about": "A voided check",
+      "readable": true,
+      "fields": {
+        "accountName": "Cedar Point Supply LLC",
+        "accountNumber": "000000000602",
+        "bank": "SAMPLE US BANK",
+        "ifsc": null,
+        "routing": "000000000"
+      }
+    }
+  },
+  {
+    "file": "02_usa/valid/Cedar_Point_Supply_LLC_W9.pdf",
+    "sha256": "5062075ef15206d9cb56109083a6d9b249ff23c217bf4a65c75cada96ada69b3",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Cedar Point Supply LLC",
+        "businessName": null,
+        "ein": "00-0000000",
+        "taxType": "LLC - Partnership",
+        "signed": true,
+        "date": "27/12/2026"
+      }
+    }
+  },
+  {
+    "file": "02_usa/valid/Harbor_Lane_Studio_LLC_VOIDED_CHECK.pdf",
+    "sha256": "998b86b1546969ae9789730193c86a4d3a177db6c82636cc9550cdbee7fbeed3",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "voided_check",
+      "about": "A voided check",
+      "readable": true,
+      "fields": {
+        "accountName": "Harbor Lane Studio LLC",
+        "accountNumber": "000000000601",
+        "bank": "SAMPLE US BANK",
+        "ifsc": null,
+        "routing": "000000000"
+      }
+    }
+  },
+  {
+    "file": "02_usa/valid/Harbor_Lane_Studio_LLC_W9.pdf",
+    "sha256": "e96ee992881b3c619128b74974ec85898bdd975fe5080e2e3d8621f728ac2050",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Harbor Lane Studio LLC",
+        "businessName": null,
+        "ein": "00-0000000",
+        "taxType": "LLC - C corporation",
+        "signed": true,
+        "date": "27/12/2026"
+      }
+    }
+  },
+  {
+    "file": "02_usa/valid/Lakeshore_Design_LLC_VOIDED_CHECK.pdf",
+    "sha256": "4a5a257a16b0f6af8fbc61b2d05235d3ccb8066a5feeea9e968df1f77827f1b9",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "voided_check",
+      "about": "A voided check",
+      "readable": true,
+      "fields": {
+        "accountName": "Lakeshore Design LLC",
+        "accountNumber": "000000000603",
+        "bank": "SAMPLE US BANK",
+        "ifsc": null,
+        "routing": "000000000"
+      }
+    }
+  },
+  {
+    "file": "02_usa/valid/Lakeshore_Design_LLC_W9.pdf",
+    "sha256": "a1420db4749fe7f07e88c48aa386526d2d7cb829b52b15fe477688a42758565d",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Lakeshore Design LLC",
+        "businessName": null,
+        "ein": "00-0000000",
+        "taxType": "LLC - C corporation",
+        "signed": true,
+        "date": "27/12/2026"
+      }
+    }
+  },
+  {
+    "file": "03_cross_border_branch/Bluepeak_India_Branch_Bank_Letter.pdf",
+    "sha256": "6a16db26310a388f6f68966a9947301005af033478d17b390318832e6d051074",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Bluepeak Software Inc",
+        "accountNumber": "000000000701",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "03_cross_border_branch/Bluepeak_India_Branch_GST_REG06.pdf",
+    "sha256": "17029bd2a7f962071b2c17a97fbccfcc2dfefe4367a5bd431664a885b9d1f4c8",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Bluepeak Software Inc",
+        "tradeName": "Bluepeak India Branch",
+        "gstin": "27UUUUU0000U1U0",
+        "state": "Maharashtra",
+        "businessType": "Foreign Company"
+      }
+    }
+  },
+  {
+    "file": "03_cross_border_branch/Bluepeak_India_Branch_PAN.pdf",
+    "sha256": "1aa5eebae1972d8f75636d585f8ed6437579afe5f17ddfaff9a764a84d517918",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Bluepeak Software Inc",
+        "pan": "UUUUU0000U"
+      }
+    }
+  },
+  {
+    "file": "03_cross_border_branch/Bluepeak_Software_Inc_W9.pdf",
+    "sha256": "d24a760c51f6637816f826c374a724ab11b4e77ff197ac6b3ca8678de55c1260",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Bluepeak Software Inc",
+        "businessName": null,
+        "ein": "00-0000000",
+        "taxType": "C corporation",
+        "signed": true,
+        "date": "27/12/2026"
+      }
+    }
+  },
+  {
+    "file": "03_cross_border_branch/Bluepeak_subsidiary_contrast.pdf",
+    "sha256": "381916616ae086b59384a6d57036e16ad570b965f5a5529cace586721027a540",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "other",
+      "about": "A note comparing a branch and a subsidiary",
+      "readable": true,
+      "fields": {}
+    }
+  },
+  {
+    "file": "04_edge_cases/bank_code_unknown_manual_review.pdf",
+    "sha256": "64af7b2d5e0b09851ce478b11ef9d90a646ef7d73b3121b293e76e5eacb39bc8",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": null,
+        "accountNumber": "000000000804",
+        "bank": "UNLISTED SAMPLE BANK",
+        "ifsc": "UNKN0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "04_edge_cases/group_parent_bank_account.pdf",
+    "sha256": "7369fd0ad49244d739e5fe03937f045459ee77330b85891ce15f5e26edcff64b",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Demo Parent Holdings Pvt Ltd",
+        "accountNumber": "000000000802",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "04_edge_cases/same_tax_id_duplicate_vendor.pdf",
+    "sha256": "732b4bb0c9b6dd04f284433cb48f019e5273c9363e3d735153d37b430cadd4ed",
+    "from": "checked by hand",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A record naming a PAN",
+      "readable": true,
+      "fields": {
+        "name": "Demo Copycat Pvt Ltd",
+        "pan": "VVVVV0000V"
+      }
+    }
+  },
+  {
+    "file": "04_edge_cases/sole_proprietor_bank_owner_name.pdf",
+    "sha256": "10ac318bc14446cb04bd2beb90dbce860c31e40b1bc16441adb6df3f7d714390",
+    "from": "plain code, checked by hand",
+    "reading": {
+      "docType": "bank_letter",
+      "about": "A bank letter confirming an account",
+      "readable": true,
+      "fields": {
+        "accountName": "Aarav Demo (fictional owner)",
+        "accountNumber": "000000000801",
+        "bank": "SAMPLE NATIONAL BANK",
+        "ifsc": "SAMP0000001",
+        "routing": null
+      }
+    }
+  },
+  {
+    "file": "06_phone_photo_scans/india_gst_phone_photo.jpg",
+    "sha256": "992fc3371048a72db191b539e9470d0f4123b9fea93d21c32f6b8b5150b0d6b6",
+    "from": "photo of 01_india/valid/Coromandel_Tiles_Pvt_Ltd_GST_REG06.pdf",
+    "reading": {
+      "docType": "gst_certificate",
+      "about": "A GST registration certificate",
+      "readable": true,
+      "fields": {
+        "legalName": "Coromandel Tiles Pvt Ltd",
+        "tradeName": "Coromandel Tiles Pvt Ltd",
+        "gstin": "27ZZZZZ0000Z1Z0",
+        "state": "Maharashtra",
+        "businessType": "Private Limited Company"
+      }
+    }
+  },
+  {
+    "file": "06_phone_photo_scans/india_pan_phone_photo.jpg",
+    "sha256": "807bb8d685558d742837cef0f090dea4a94f98817488f75a964514e6b10a29c0",
+    "from": "photo of 01_india/valid/Coromandel_Tiles_Pvt_Ltd_PAN.pdf",
+    "reading": {
+      "docType": "pan_card",
+      "about": "A PAN card",
+      "readable": true,
+      "fields": {
+        "name": "Coromandel Tiles Pvt Ltd",
+        "pan": "ZZZZZ0000Z"
+      }
+    }
+  },
+  {
+    "file": "06_phone_photo_scans/us_voided_check_phone_photo.jpg",
+    "sha256": "740e968c6b70d6d51107c1d0a9b94e83d1653c2da8525af4e6021c59994e7bbc",
+    "from": "photo of 02_usa/valid/Harbor_Lane_Studio_LLC_VOIDED_CHECK.pdf",
+    "reading": {
+      "docType": "voided_check",
+      "about": "A voided check",
+      "readable": true,
+      "fields": {
+        "accountName": "Harbor Lane Studio LLC",
+        "accountNumber": "000000000601",
+        "bank": "SAMPLE US BANK",
+        "ifsc": null,
+        "routing": "000000000"
+      }
+    }
+  },
+  {
+    "file": "06_phone_photo_scans/us_w9_phone_photo.jpg",
+    "sha256": "7401d3d00715c451795e02c98756ff804960254a885b5b67d93565de949acd11",
+    "from": "photo of 02_usa/valid/Harbor_Lane_Studio_LLC_W9.pdf",
+    "reading": {
+      "docType": "w9",
+      "about": "A W-9 form",
+      "readable": true,
+      "fields": {
+        "name": "Harbor Lane Studio LLC",
+        "businessName": null,
+        "ein": "00-0000000",
+        "taxType": "LLC - C corporation",
+        "signed": true,
+        "date": "27/12/2026"
+      }
+    }
+  }
+]

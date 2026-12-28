@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { GoogleGenAI } from "@google/genai";
 import type { DocType, Fields, Reading, TextField } from "@/lib/checks/types";
 import { ask, GeminiUnavailable } from "@/lib/ai/ask";
-import { savedReadingFor } from "@/lib/samples/papers";
+import { knownPaper } from "@/lib/known-papers";
 import { pdfText, readingFromText } from "@/lib/papers/read-text";
 import { OCR_READER, readByOcr } from "@/lib/papers/ocr";
 
@@ -28,7 +28,7 @@ Fields to fill, by docType (leave every other field null):
 
 const DOC_TYPES = ["pan_card", "gst_certificate", "cancelled_cheque", "bank_letter", "w9", "voided_check", "other"] as const;
 
-const WANTS: Record<DocType, (keyof Fields)[]> = {
+export const WANTS: Record<DocType, (keyof Fields)[]> = {
   pan_card: ["name", "pan"],
   gst_certificate: ["legalName", "tradeName", "gstin", "state", "businessType"],
   w9: ["name", "businessName", "ein", "taxType", "signed", "date"],
@@ -94,13 +94,6 @@ export interface ReadOutcome {
   note: string; // one plain line for the run view
 }
 
-/** The same paper and the same fields as the stored data. What a paper says about itself (about, unclear) may differ. */
-function sameReading(a: Reading, b: Reading): boolean {
-  if (a.docType !== b.docType) return false;
-  const keys = new Set([...Object.keys(a.fields), ...Object.keys(b.fields)]);
-  return [...keys].every((k) => ((a.fields as Record<string, unknown>)[k] ?? null) === ((b.fields as Record<string, unknown>)[k] ?? null));
-}
-
 /** Shown in the run view and saved as the reading's model, when plain code read the PDF's own text. */
 export const TEXT_READER = "pdf-text";
 
@@ -118,23 +111,24 @@ export async function readPaper(
   client?: GoogleGenAI,
   opts: { skipText?: boolean; firstModel?: string | null; scoring?: boolean } = {},
 ): Promise<ReadOutcome> {
-  // A file from our sample collection is recognised by a fingerprint of its exact contents (SHA-256), never by its
-  // name: anyone can rename a file, and a fake "kaveri-gst.pdf" must never get Kaveri's details (rule 7, case 5).
-  // Its stored data from samples.ts is the failsafe: plain code still reads it first, and if plain code is not sure,
-  // or reads it differently, the stored data is used, labelled "Saved reading", and Gemini is never asked.
-  // The user's choice on 28 Dec 2026. Only the reading-score test (scoring) skips this, to measure Gemini itself.
-  const known = await savedReadingFor(file.sha256);
-  const stored = !opts.scoring && known?.reading ? known.reading : null;
-  const fromStore = (note: string): ReadOutcome => ({ reading: stored!, model: null, saved: true, note });
-  const agrees = (r: Reading) => !stored || sameReading(r, stored);
+  // A known paper is matched by a fingerprint of its exact contents (SHA-256), never by its name: anyone can rename
+  // a file, and a fake "kaveri-gst.pdf" must never get Kaveri's details (rule 7, case 5). One changed byte and it is
+  // not known. Known papers are our sample papers and the user's test dataset, held in the database (lib/known-papers.ts).
+  // The user's choice on 28 Dec 2026 ("this is an MVP"): a known file goes straight to its stored fields, with no
+  // PDF text, no OCR and no Gemini, then the fourteen checks run on it as on any paper. It is labelled "Saved reading".
+  // Only the reading-score test (scoring) skips this, to measure the readers themselves.
+  const known = opts.scoring ? null : await knownPaper(file.sha256);
+  if (known) {
+    const what = known.source === "lab" ? "file from our test dataset" : "sample file";
+    return { reading: known.reading, model: null, saved: true, note: `Saved reading: this exact ${what} is in our database, so its stored fields are used. It was not read by OCR or AI` };
+  }
 
   // The second reading, after a number failed, skips the text, so a different reader looks at the page itself.
   // A PDF with its own text: plain code reads that text first.
   if (!opts.skipText && file.mime === "application/pdf") {
     const text = await pdfText(file.bytes).catch(() => null);
     const fromText = text ? readingFromText(text) : null;
-    if (fromText && agrees(fromText)) return { reading: fromText, model: TEXT_READER, saved: false, note: "Read from the file's own text, without AI" };
-    if (fromText) return fromStore("Saved reading: this sample file's own text read differently, so its stored data is used");
+    if (fromText) return { reading: fromText, model: TEXT_READER, saved: false, note: "Read from the file's own text, without AI" };
   }
   const second = Boolean(opts.skipText);
   // OCR next, before any AI: photos, scans, and PDFs whose own text was not enough (its order can be jumbled,
@@ -142,12 +136,7 @@ export async function readPaper(
   // As a second reading, OCR looks at the page itself, unless OCR was the first reader.
   if (!second || opts.firstModel !== OCR_READER) {
     const byOcr = await readByOcr(file);
-    if (byOcr && agrees(byOcr)) return { reading: byOcr, model: OCR_READER, saved: false, note: "Read by OCR, without AI" };
-    if (byOcr) return fromStore("Saved reading: OCR read this sample file differently, so its stored data is used");
-  }
-  if (stored) return fromStore("Saved reading: we recognised this sample file by its contents, so its stored data is used");
-  if (mode === "saved" && known?.reading) {
-    return { reading: known.reading, model: null, saved: true, note: "Saved reading, because the test lab says to use them" };
+    if (byOcr) return { reading: byOcr, model: OCR_READER, saved: false, note: "Read by OCR, without AI" };
   }
   try {
     const data = Buffer.from(file.bytes).toString("base64");
@@ -159,9 +148,6 @@ export async function readPaper(
     return { reading: parseReading(out.text), model: out.model, saved: false, note: out.usedBackup ? "Read by the backup model" : "Read by Gemini" };
   } catch (err) {
     const busy = err instanceof GeminiUnavailable;
-    if (known?.reading) {
-      return { reading: known.reading, model: null, saved: true, note: busy ? "Saved reading, because Gemini is busy" : "Saved reading, because Gemini's answer could not be used" };
-    }
     return {
       reading: null,
       model: null,

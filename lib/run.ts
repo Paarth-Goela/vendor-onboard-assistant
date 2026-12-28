@@ -1,4 +1,5 @@
 import type { CheckInput, CheckResult, Paper } from "@/lib/checks/types";
+import { loadReference } from "@/lib/reference";
 import { papersToReread, runChecks, taxIds, whatNext, type Next } from "@/lib/checks";
 import { current, read } from "@/lib/checks/papers";
 import { newId, sql } from "@/lib/db";
@@ -285,6 +286,7 @@ export async function checkInput(c: CaseRow, papers: Paper[]): Promise<CheckInpu
     isFirstForm: c.round <= 1,
     baseline: c.baseline,
     others: await otherCases(c.id),
+    ref: await loadReference(), // banks and GST state codes from the database, or the code copy if it is down
   };
 }
 

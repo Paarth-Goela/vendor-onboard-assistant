@@ -2,6 +2,7 @@ import type { Check, Country, Paper } from "./types";
 import { ask, pass, person, waiting } from "./result";
 import { clearer, current, read, shortName } from "./papers";
 import { bankNamed } from "@/lib/data/banks";
+import { refOf, type Reference } from "@/lib/data/reference";
 
 const inWords = (c: Country) => (c === "USA" ? "the USA" : "India");
 
@@ -19,7 +20,7 @@ export const check09: Check = (input) => {
   }
   const bank = current(input.papers, "bank");
   if (!bank) return waiting(9, "Waiting for the bank paper");
-  const where = bankCountry(bank);
+  const where = bankCountry(bank, refOf(input));
   if (where === "unclear") return waiting(9, clearer(bank));
   if (where === "unknown") return person(9, `We cannot tell which country the bank on the ${shortName(bank)} is in, so a person checks it`);
 
@@ -37,13 +38,13 @@ export const check09: Check = (input) => {
 };
 
 /** An IFSC code means India and a routing number means the USA. Otherwise our list of banks decides. */
-function bankCountry(bank: Paper): Country | "unclear" | "unknown" {
+function bankCountry(bank: Paper, ref: Reference): Country | "unclear" | "unknown" {
   const ifsc = read(bank, "ifsc");
   const routing = read(bank, "routing");
   if (ifsc.ok && !routing.ok) return "India";
   if (routing.ok && !ifsc.ok) return "USA";
   const name = read(bank, "bank");
-  const listed = name.ok ? bankNamed(name.value) : null;
+  const listed = name.ok ? bankNamed(name.value, ref.banks) : null;
   if (listed) return listed.country;
   if (!ifsc.ok && !routing.ok) return "unclear"; // check 3 has asked for the bank code
   return "unknown";

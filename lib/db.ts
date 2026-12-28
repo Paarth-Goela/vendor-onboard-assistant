@@ -205,6 +205,20 @@ const SCHEMA = [
     created_at timestamptz not null default now()
   )`,
   `create unique index if not exists runs_one_live on runs(case_id) where status = 'running'`,
+  // Built-in data in the database (28 Dec 2026, the user's choice). Filled from lib/data on first use; each run loads it.
+  `create table if not exists ref_banks (name text primary key, country text not null)`,
+  `create table if not exists ref_bank_codes (code text primary key, kind text not null, bank text not null, branch text)`,
+  `create table if not exists ref_gst_states (code text primary key, state text not null)`,
+  // Known papers: a file's exact fingerprint and its correct fields. Our sample papers, and ones added in the test lab.
+  // A file is known only by its exact contents, never by its name (rule 7, case 5).
+  `create table if not exists known_papers (
+    sha256 text primary key,
+    source text not null,
+    label text not null,
+    doc_type text not null,
+    reading jsonb not null,
+    created_at timestamptz not null default now()
+  )`,
 ];
 
 // Kept on globalThis, so the dev server remembers it across code reloads instead of setting up again each time.

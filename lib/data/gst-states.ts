@@ -60,10 +60,10 @@ const EXTRA_CODES: Record<string, string[]> = {
 };
 
 /** The codes that belong to a state's name, or null if we do not know the name. */
-export function codesForState(name: string): string[] | null {
+export function codesForState(name: string, states: Record<string, string> = GST_STATES): string[] | null {
   const n0 = normName(name);
   const n = OTHER_NAMES[n0] ?? n0;
-  const codes = Object.entries(GST_STATES)
+  const codes = Object.entries(states)
     .filter(([, state]) => normName(state) === n)
     .map(([code]) => code);
   const all = [...codes, ...(EXTRA_CODES[n] ?? [])];
