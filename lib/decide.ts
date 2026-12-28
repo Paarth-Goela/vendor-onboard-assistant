@@ -3,7 +3,7 @@ import { current, read } from "@/lib/checks/papers";
 import { sql } from "@/lib/db";
 import { APPROVED, REFUSED_CHANGE, REJECTED } from "@/lib/ai/write-message";
 import { addHistory, addMessage, getCase, papersFor, type CaseRow } from "@/lib/store";
-import { startRun } from "@/lib/run";
+import { confirmedFacts, startRun } from "@/lib/run";
 
 /** A person decides. Every action here is a person's click, checked again on the server. */
 
@@ -31,6 +31,15 @@ async function running(caseId: string) {
 }
 
 /**
+ * A decision that changes what the checks use waits for a moving run to finish. That run began with the case as it
+ * was: it would save its old copy over the change (the confirmed account, an acceptance), and the new run the
+ * decision asks for would be the same moving run.
+ */
+export async function notWhileRunning(caseId: string) {
+  if (await running(caseId)) throw new NotAllowed("The checks are still running. Wait for them to finish, then try again.");
+}
+
+/**
  * Why Approve is locked, in plain words. Empty means it may be approved.
  * The same list is shown on the screen and enforced here.
  */
@@ -49,6 +58,8 @@ export function approveBlockers(c: CaseRow, isRunning: boolean): string[] {
     if (waiting) out.push(`${waiting === 1 ? "1 check is" : `${waiting} checks are`} waiting for a paper`);
     if (next !== "ready" && !amber && !red.length && !waiting) out.push("Not every check has passed");
   }
+  if (c.on_hold) out.push("The case is on hold. Take it off hold first");
+  if (c.reply_unread) out.push("The vendor's last reply has not been read yet. Press Run again");
   if (!c.contact) out.push("Add a trusted contact");
   if (!c.reg_confirmed_at) out.push("Confirm the tax registration is active");
   if (!c.bank_confirmed_at) out.push("Confirm the bank account by phone with the trusted contact");
@@ -62,8 +73,13 @@ export async function approve(caseId: string, reason: string) {
   const blockers = approveBlockers(c, await running(caseId));
   if (blockers.length) throw new NotAllowed(`Approve is locked: ${blockers.join("; ")}.`);
   const db = await sql();
-  await db`update cases set status = 'approved', waiting_on = null, reason = ${why.slice(0, 500)}, decided_at = now(), updated_at = now()
-           where id = ${caseId} and status = 'pending'`;
+  // Checked again in the same statement, so a second click, a new run or a changed confirmation cannot slip in.
+  const done = (await db`update cases set status = 'approved', waiting_on = null, reason = ${why.slice(0, 500)}, decided_at = now(), updated_at = now()
+           where id = ${caseId} and status = 'pending' and contact is not null and not reply_unread and not on_hold
+           and reg_confirmed_at is not null and bank_confirmed_at is not null
+           and not exists (select 1 from runs where case_id = ${caseId} and status = 'running' and updated_at > now() - interval '60 seconds')
+           returning id`) as unknown[];
+  if (!done.length) throw new NotAllowed("This case changed or was just decided. Reload the page and try again.");
   await addMessage(caseId, "assistant", APPROVED, { kind: "approved", writtenBy: "fixed" });
   await addHistory(caseId, WHO, `Approved: ${why}`);
 }
@@ -73,8 +89,9 @@ export async function reject(caseId: string, reason: string) {
   const why = reason.trim();
   if (!why) throw new NotAllowed("Type a reason first.");
   const db = await sql();
-  await db`update cases set status = 'rejected', waiting_on = null, reason = ${why.slice(0, 500)}, decided_at = now(), updated_at = now()
-           where id = ${caseId} and status = 'pending'`;
+  const done = (await db`update cases set status = 'rejected', waiting_on = null, reason = ${why.slice(0, 500)}, decided_at = now(), updated_at = now()
+           where id = ${caseId} and status = 'pending' returning id`) as unknown[];
+  if (!done.length) throw new NotAllowed("This case was just decided. Reload the page.");
   await addMessage(caseId, "assistant", REJECTED, { kind: "rejected", writtenBy: "fixed" });
   await addHistory(caseId, WHO, `Rejected: ${why}`);
 }
@@ -84,6 +101,7 @@ export async function accept(caseId: string, n: number, reason: string) {
   const c = await pending(caseId);
   const why = reason.trim();
   if (!why) throw new NotAllowed("Type a reason first.");
+  await notWhileRunning(caseId);
   const r = c.results?.find((x) => x.n === n);
   if (!r || r.result !== "person") throw new NotAllowed("Only a check that needs a person can be accepted.");
   if (!r.acceptable || r.recommendReject) throw new NotAllowed("This check cannot be accepted. It can only be fixed, or the vendor rejected.");
@@ -93,6 +111,8 @@ export async function accept(caseId: string, n: number, reason: string) {
   await db`update cases set accepted = ${JSON.stringify(accepted)}, next = ${next}, waiting_on = ${next === "vendor" ? "vendor" : "person"},
            updated_at = now() where id = ${caseId}`;
   await addHistory(caseId, WHO, `Accepted check ${n}, "${r.title}": ${why}`);
+  // If only amber is left, run the checks again so the assistant asks the vendor for it.
+  return next === "vendor" ? startRun(caseId) : null;
 }
 
 /** The two confirmations made outside the paperwork. Simulated for made-up vendors, and labelled so. */
@@ -100,22 +120,31 @@ export async function confirmOutside(caseId: string, which: "reg" | "bank") {
   const c = await pending(caseId);
   if (which === "bank" && !c.contact) throw new NotAllowed("Add a trusted contact first. We only ever call them.");
   const db = await sql();
+  const facts = confirmedFacts(await papersFor(caseId), c.answers);
   if (which === "reg") {
-    await db`update cases set reg_confirmed_at = now(), updated_at = now() where id = ${caseId}`;
+    await db`update cases set reg_confirmed_at = now(), reg_confirmed_for = ${facts.tax}, updated_at = now() where id = ${caseId}`;
     await addHistory(caseId, WHO, "Confirmed the tax registration is active (simulated: this vendor is made up)");
   } else {
-    await db`update cases set bank_confirmed_at = now(), updated_at = now() where id = ${caseId}`;
+    await db`update cases set bank_confirmed_at = now(), bank_confirmed_for = ${facts.bank}, updated_at = now() where id = ${caseId}`;
     await addHistory(caseId, WHO, `Confirmed the bank account by phone with ${c.contact} (simulated: this vendor is made up)`);
   }
 }
 
 export async function addContact(caseId: string, name: string) {
-  await pending(caseId);
+  const c = await pending(caseId);
   const who = name.trim().slice(0, 80);
   if (!who) throw new NotAllowed("Type the name of someone we already know there.");
+  if (who === c.contact) return;
   const db = await sql();
-  await db`update cases set contact = ${who}, updated_at = now() where id = ${caseId}`;
-  await addHistory(caseId, WHO, `Added ${who} as the trusted contact`);
+  // A phone call made to the old contact does not count for the new one.
+  await db`update cases set contact = ${who}, bank_confirmed_at = null, bank_confirmed_for = null, updated_at = now() where id = ${caseId}`;
+  await addHistory(
+    caseId,
+    WHO,
+    c.contact
+      ? `Changed the trusted contact from ${c.contact} to ${who}${c.bank_confirmed_at ? ". The bank confirmation was undone, because it was made with the old contact" : ""}`
+      : `Added ${who} as the trusted contact`,
+  );
 }
 
 function bankChange(c: CaseRow) {
@@ -127,6 +156,7 @@ function bankChange(c: CaseRow) {
 export async function confirmChange(caseId: string): Promise<string> {
   const c = await pending(caseId);
   bankChange(c);
+  await notWhileRunning(caseId);
   const bank = current(await papersFor(caseId), "bank");
   const acc = bank ? read(bank, "accountNumber") : null;
   if (!acc?.ok) throw new NotAllowed("We cannot read the new account number, so we cannot save it.");
@@ -146,10 +176,17 @@ export async function confirmChange(caseId: string): Promise<string> {
 export async function refuseChange(caseId: string): Promise<string> {
   const c = await pending(caseId);
   bankChange(c);
+  await notWhileRunning(caseId);
   const bank = current(await papersFor(caseId), "bank");
   if (!bank) throw new NotAllowed("There is no new bank paper to refuse.");
   const db = await sql();
-  await db`update papers set refused = true where id = ${bank.id}`;
+  // Keep the first account: in the answers too, so a letter for it is not asked about as a different number.
+  const first = c.baseline.accounts[0] ?? c.answers.account1;
+  const answers = { ...c.answers, account1: first, account2: first };
+  await db.transaction([
+    db`update papers set refused = true where id = ${bank.id}`,
+    db`update cases set answers = ${JSON.stringify(answers)} where id = ${caseId}`,
+  ]);
   await addMessage(caseId, "assistant", REFUSED_CHANGE, { kind: "ask", asks: [REFUSED_CHANGE], writtenBy: "fixed" });
   await db`update cases set last_ask_at = now(), reminders = 0, updated_at = now() where id = ${caseId}`;
   await addHistory(caseId, WHO, `${c.contact ?? "The trusted contact"} did not ask for this change. Refused it and kept the first account`);

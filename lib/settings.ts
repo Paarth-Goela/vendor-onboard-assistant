@@ -1,6 +1,6 @@
 /** Settings come from .env.local on this computer and from Vercel's Environment Variables online. */
 
-export type SettingName = "GEMINI_API_KEY" | "DATABASE_URL" | "FORM_SECRET" | "GOOGLE_FORM_LINK" | "CRON_SECRET";
+export type SettingName = "GEMINI_API_KEY" | "DATABASE_URL" | "FORM_SECRET" | "GOOGLE_FORM_LINK" | "CRON_SECRET" | "RESEND_API_KEY" | "EMAIL_FROM" | "APP_URL";
 
 /** Thrown when a setting is empty, so the screen can say exactly which line to fill in. */
 export class MissingSetting extends Error {

@@ -1,0 +1,11 @@
+# Never upload secrets. Settings go in Vercel's Environment Variables instead.
+.env*
+!.env.example
+# Built and test files, made again on Vercel or not needed there
+node_modules
+.next
+test-results
+playwright-report
+reading-score.txt
+tsconfig.tsbuildinfo
+.vercel

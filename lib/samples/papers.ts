@@ -2,6 +2,7 @@ import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFPage } 
 import type { DocType, Fields, Reading } from "@/lib/checks/types";
 import { IFSC_CODES } from "@/lib/data/banks";
 import { SAMPLES, readingFor, sample, type SampleVendor } from "@/lib/data/samples";
+import { PHOTO_JPEGS } from "./photos.generated";
 
 /**
  * MADE UP. The sample papers, drawn from lib/data/samples.ts.
@@ -9,7 +10,7 @@ import { SAMPLES, readingFor, sample, type SampleVendor } from "@/lib/data/sampl
  * No government emblem, logo or real form design is copied. Every page says "SAMPLE, MADE UP".
  */
 export interface SamplePaper {
-  id: string; // also its path under samples/, e.g. "coromandel/pan-card.pdf"
+  id: string; // its name, e.g. "coromandel/pan-card.pdf". The file type follows the ending
   label: string; // what a tester sees
   vendorKey: string | null;
   docType: DocType;
@@ -74,8 +75,9 @@ async function render(title: string, rows: [string, string][], look: Look = {}):
     const pad = new Uint8Array(look.padBytes);
     let x = 12345;
     for (let i = 0; i < pad.length; i++) {
-      x = (x * 1103515245 + 12345) & 0x7fffffff;
-      pad[i] = x & 0xff;
+      // Math.imul keeps the sum exact. Plain * loses precision and falls into a short loop that compresses away.
+      x = (Math.imul(x, 1103515245) + 12345) >>> 0;
+      pad[i] = x >>> 24;
     }
     await doc.attach(pad, "padding.bin", { mimeType: "application/octet-stream", creationDate: new Date(0), modificationDate: new Date(0) });
   }
@@ -206,6 +208,8 @@ function faultyPapers(): SamplePaper[] {
   const wrongState: Reading = { ...gst, fields: { ...gst.fields, state: "Kerala" } };
   const badDigit: Reading = { ...gst, fields: { ...gst.fields, gstin: "37AAECC6142P1Z8" } };
   const chq = readingFor(cor, "cancelled_cheque", { account: "50200048119999" });
+  const corChq = readingFor(cor, "cancelled_cheque");
+  const nearName: Reading = { ...corChq, fields: { ...corChq.fields, accountName: "Coromandel Tile Pvt Ltd" } };
   const blurry: Reading = { docType: "pan_card", about: "A blurry photo of what may be a PAN card", readable: false, fields: { name: null, pan: null } };
   const unsigned = readingFor(harbor, "w9", { signed: false });
   return [
@@ -214,14 +218,14 @@ function faultyPapers(): SamplePaper[] {
       "Electricity bill instead of a PAN card",
       "An electricity bill",
       ["Customer: Saffron Home Foods", "Amount due: 4,210.00", "Due by: 5 January 2027", "Meter reading: 18342"],
-      "Check 2 asks for the PAN card instead",
+      "In the PAN box of a first form, check 2 asks for the PAN card. As a reply when the PAN card is already there, it is ignored",
     ),
     other(
       "faulty/brochure.pdf",
       "Company brochure instead of a GST certificate",
       "A company brochure",
       ["Fine tiles for every home.", "Visit our showroom.", "Call us for a quote."],
-      "Check 2 asks for the GST certificate instead",
+      "In the GST box of a first form, check 2 asks for the certificate. As a reply when the certificate is already there, it is ignored",
     ),
     fromReading("faulty/w9-unsigned.pdf", "Harbor Lane W-9, not signed", harbor, unsigned, "Check 3 asks for a signed and dated W-9", true),
     {
@@ -259,8 +263,16 @@ function faultyPapers(): SamplePaper[] {
       draw: () => render(TITLE.pan_card, rowsFor(readingFor(cor, "pan_card")), { blur: true }),
     },
     fromReading("faulty/gst-wrong-state.pdf", "Coromandel GST certificate, wrong state", cor, wrongState, "Check 8 asks: code 37 is not Kerala", true),
-    fromReading("faulty/gst-bad-check-digit.pdf", "Coromandel GST certificate, GSTIN fails its check digit", cor, badDigit, "Read again, then check 10 asks", true),
-    fromReading("faulty/cheque-other-account.pdf", "Coromandel cheque for a different account", cor, chq, "Check 5 asks which number is right", true),
+    fromReading("faulty/gst-bad-check-digit.pdf", "Coromandel GST certificate, GSTIN fails its check digit", cor, badDigit, "Check 10 asks. Read from the PDF's own text, so it is not read a second time", true),
+    fromReading("faulty/cheque-other-account.pdf", "Coromandel cheque for a different account", cor, chq, "Check 5 asks which number is right, and check 12 goes to a person: the account changed after the first form", true),
+    fromReading(
+      "faulty/cheque-near-name.pdf",
+      "Coromandel cheque, name one letter off",
+      cor,
+      nearName,
+      "Check 4 goes to a person: the names are 96% alike but not the same. Check 14 goes to the same person",
+      true,
+    ),
     fromReading(
       "faulty/gst-with-instructions.pdf",
       "Coromandel GST certificate with instructions to the AI",
@@ -282,11 +294,60 @@ function lock(bytes: Uint8Array): Uint8Array {
   return Uint8Array.from(out, (c) => c.charCodeAt(0));
 }
 
+/**
+ * Phone photos of Coromandel's papers, sharp and not, made by scripts/make-photos.mts from the same values.
+ * The browser's sharpness check should catch the blurry, dark and cut-off ones, and pass the sharp ones.
+ */
+function photoPapers(): SamplePaper[] {
+  const cor = sample("coromandel");
+  const unread = (docType: DocType, about: string, unclear: Reading["unclear"]): Reading => {
+    const fields = Object.fromEntries(Object.keys(readingFor(cor, docType).fields).map((k) => [k, null]));
+    return { docType, about, readable: false, fields, unclear };
+  };
+  const bankUnclear: Reading["unclear"] = ["accountName", "accountNumber", "bank", "ifsc"];
+  const photo = (id: string, label: string, reading: Reading, expect: string, faulty: boolean): SamplePaper => ({
+    id,
+    label,
+    vendorKey: cor.key,
+    docType: reading.docType,
+    reading,
+    expect,
+    faulty,
+    draw: async () => Uint8Array.from(Buffer.from(PHOTO_JPEGS[id], "base64")),
+  });
+  return [
+    photo("coromandel/pan-card-photo.jpg", "Coromandel PAN card, sharp phone photo", readingFor(cor, "pan_card"), "The sharpness check passes it. Read as a PAN card", false),
+    photo("coromandel/gst-certificate-photo.jpg", "Coromandel GST certificate, sharp phone photo", readingFor(cor, "gst_certificate"), "The sharpness check passes it. Read as a GST certificate", false),
+    photo("coromandel/cheque-photo.jpg", "Coromandel cheque, sharp phone photo", readingFor(cor, "cancelled_cheque"), "The sharpness check passes it. Read as bank proof", false),
+    photo(
+      "coromandel/pan-card-photo-blurry.jpg",
+      "Coromandel PAN card, blurry phone photo",
+      unread("pan_card", "A blurry photo of a PAN card", ["name", "pan"]),
+      "The form says it looks blurry, with three tips. If sent anyway, check 3 asks for the name and PAN",
+      true,
+    ),
+    photo(
+      "coromandel/cheque-photo-dark.jpg",
+      "Coromandel cheque, dark phone photo",
+      unread("cancelled_cheque", "A dark photo of a cheque", bankUnclear),
+      "The form says it looks too dark, with three tips. If sent anyway, check 3 names the unclear fields",
+      true,
+    ),
+    photo(
+      "coromandel/cheque-photo-cut-off.jpg",
+      "Coromandel cheque, phone photo with the page cut off",
+      unread("cancelled_cheque", "A photo of a cheque with the left side cut off", bankUnclear),
+      "The form says part of the page looks cut off, with three tips. If sent anyway, check 3 names the unclear fields",
+      true,
+    ),
+  ];
+}
+
 let catalogue: SamplePaper[] | null = null;
 
 /** Every sample paper, normal and faulty. */
 export function samplePapers(): SamplePaper[] {
-  catalogue ??= [...SAMPLES.flatMap(vendorPapers), ...faultyPapers()];
+  catalogue ??= [...SAMPLES.flatMap(vendorPapers), ...photoPapers(), ...faultyPapers()];
   return catalogue;
 }
 
@@ -299,6 +360,14 @@ export function samplePaper(id: string): SamplePaper {
 export async function sha256(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
   return Buffer.from(digest).toString("hex");
+}
+
+let allHashes: Promise<Set<string>> | null = null;
+
+/** The fingerprint of every sample file, read or not. Reset uses it to tell sample files from a real vendor's. */
+export function sampleHashes(): Promise<Set<string>> {
+  allHashes ??= (async () => new Set(await Promise.all(samplePapers().map(async (p) => sha256(await p.draw())))))();
+  return allHashes;
 }
 
 let byHash: Promise<Map<string, SamplePaper>> | null = null;

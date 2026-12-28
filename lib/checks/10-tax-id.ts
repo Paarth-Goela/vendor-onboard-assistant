@@ -1,12 +1,13 @@
+import { GST_STATES } from "@/lib/data/gst-states";
 import type { Check, Kind, Paper, TextField, VendorAsk } from "./types";
-import { ask, pass, waiting } from "./result";
-import { clearer, current, neededFor, read, readOnce, waitFor } from "./papers";
-import { einOk, gstinCheck, panOk, tidy } from "./formats";
+import { ask, pass, waiting, person } from "./result";
+import { clearer, current, neededFor, read, readOnce, waitFor, ssnInstead } from "./papers";
+import { einOk, einPrefixOk, gstinCheck, panOk, tidy } from "./formats";
 
 /**
  * Check 10. The tax ID is valid for the vendor's country.
  * India: the GSTIN has the right format and check digit, and the PAN has the right format.
- * USA: the EIN has the right format. That is all we can check.
+ * USA: the EIN has the right format, and its first two digits are a prefix the IRS issues (list and source in formats.ts).
  */
 export const check10: Check = (input) => {
   if (!input.answers.country) return waiting(10, "Waiting for the company's country");
@@ -42,7 +43,15 @@ export const check10: Check = (input) => {
   if (indian) {
     const g = look("gst", "gstin");
     const result = g ? gstinCheck(g.value) : "ok";
-    if (g && result !== "ok") {
+    if (g && result === "ok" && !GST_STATES[g.value.slice(0, 2)]) {
+      // Right shape and check digit, but the first two digits are not a GST state or territory code.
+      flag(
+        `The GSTIN ${g.value} starts with ${g.value.slice(0, 2)}, which is not a GST state code`,
+        "The GSTIN on your GST certificate does not look right. Please send a clearer copy, or check that it is the right certificate.",
+        "GSTIN",
+        g.paper,
+      );
+    } else if (g && result !== "ok") {
       flag(
         result === "bad_shape" ? `The GSTIN ${g.value} is not in the right format` : `The GSTIN ${g.value} fails its check digit`,
         "The GSTIN on your GST certificate does not look right. Please send a clearer copy, or check that it is the right certificate.",
@@ -60,7 +69,9 @@ export const check10: Check = (input) => {
       );
     }
   }
-  if (us) {
+  let ssn = false;
+  if (us && ssnInstead(current(input.papers, "w9"))) ssn = true;
+  if (us && !ssn) {
     const e = look("w9", "ein");
     if (e && !einOk(e.value)) {
       flag(
@@ -69,13 +80,23 @@ export const check10: Check = (input) => {
         "EIN",
         e.paper,
       );
+    } else if (e && !einPrefixOk(e.value)) {
+      flag(
+        `The EIN ${e.value} starts with ${e.value.slice(0, 2)}, which is not a prefix the IRS issues`,
+        "The EIN on your W-9 does not look right. Please check the number on your W-9.",
+        "EIN",
+        e.paper,
+      );
     }
   }
 
   if (asks.length) return ask(10, said.join(". "), asks, reread);
+  if (ssn) {
+    return person(10, "The W-9 is for an individual or sole proprietor and shows no EIN. They may use a Social Security number, which we do not read or keep. A person checks it");
+  }
   if (missing.length) return waiting(10, waitFor(missing));
   if (unclear) return waiting(10, clearer(unclear));
-  if (indian && us) return pass(10, "EIN and GSTIN are both in the right format, and the GSTIN check digit is right");
-  if (us) return pass(10, "EIN is in the right format, which is all we can check");
+  if (indian && us) return pass(10, "EIN has the right format and an IRS prefix. GSTIN has the right format and check digit");
+  if (us) return pass(10, "EIN has the right format and a prefix the IRS issues, which is all we can check");
   return pass(10, "GSTIN has the right format and check digit. PAN has the right format");
 };

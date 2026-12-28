@@ -9,11 +9,13 @@ import { addHistory, addMessage, getCase } from "@/lib/store";
 export async function chase(caseId: string, skipAhead = false): Promise<string> {
   const c = await getCase(caseId);
   if (!c || c.status !== "pending" || c.waiting_on !== "vendor" || c.handed_over || !c.last_ask_at) return "Nothing to chase";
+  if (c.on_hold) return "On hold, so no reminders";
   const waited = Math.floor((Date.now() - new Date(c.last_ask_at).getTime()) / 86_400_000);
   const day = skipAhead ? [3, 7, 10][Math.min(c.reminders, 2)] : waited;
   const db = await sql();
   if (skipAhead) await addHistory(caseId, "Test lab", `Skipped ahead to day ${day} with no reply`);
-  if (day >= 10 && c.reminders >= 2) {
+  // Day 10 is the limit, even if the daily job missed a day and a reminder never went out.
+  if (day >= 10) {
     await db`update cases set handed_over = true, waiting_on = 'person', updated_at = now() where id = ${caseId}`;
     await addHistory(caseId, "System", "No reply for 10 days. A person takes over");
     return "Handed to a person";
@@ -33,13 +35,11 @@ export async function chase(caseId: string, skipAhead = false): Promise<string> 
   return "Nothing due yet";
 }
 
-/** The daily job: chase every waiting case, and wipe files older than 22 hours (so always under 48). */
-export async function daily(): Promise<{ chased: number; wiped: number }> {
+/** The daily job: chase every waiting case. Files are no longer wiped: they stay until a person deletes them. */
+export async function daily(): Promise<{ chased: number }> {
   const db = await sql();
-  const waiting = (await db`select id from cases where status = 'pending' and waiting_on = 'vendor' and not handed_over`) as { id: string }[];
+  const waiting = (await db`select id from cases where status = 'pending' and waiting_on = 'vendor' and not handed_over and not on_hold`) as { id: string }[];
   let chased = 0;
   for (const w of waiting) if ((await chase(w.id)) !== "Nothing due yet") chased += 1;
-  const wiped = (await db`update papers set data = null, wiped_at = now()
-                          where data is not null and created_at < now() - interval '22 hours' returning id`) as unknown[];
-  return { chased, wiped: wiped.length };
+  return { chased };
 }

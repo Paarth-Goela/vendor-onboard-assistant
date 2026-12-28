@@ -1,6 +1,6 @@
 import type { Check, FileProblem, Kind, Paper, TextField, VendorAsk } from "./types";
 import { allOf, ask, cap, list, pass, person, waiting } from "./result";
-import { KIND_NAME, current, fileLabel, fullName, neededFor, read, unopened, wrongInSlot } from "./papers";
+import { KIND_NAME, current, fileLabel, fullName, neededFor, read, typeDisagrees, unopened, wrongInSlot, ssnInstead } from "./papers";
 
 /** The fields every later check needs from each kind of paper. */
 const REQUIRED: Record<Kind, TextField[]> = {
@@ -22,7 +22,13 @@ const LABEL: Partial<Record<TextField, string>> = {
   accountName: "account name",
   accountNumber: "account number",
   bank: "bank name",
+  ifsc: "IFSC code",
+  routing: "routing number",
+  date: "date",
 };
+
+/** Every field a check reads from this kind of paper, for naming the unclear ones. */
+const wanted = (kind: Kind): TextField[] => (kind === "bank" ? [...REQUIRED.bank, "ifsc", "routing"] : kind === "w9" ? [...REQUIRED.w9, "date"] : REQUIRED[kind]);
 
 /** What we tell our team, and what we ask the vendor. We never ask for a password. */
 const PROBLEM: Record<Exclude<FileProblem, "not_read">, { said: string; asked: string }> = {
@@ -62,14 +68,27 @@ export const check03: Check = (input) => {
     if (!p) continue;
     counted.push(p);
     const name = fullName(p);
+    // The fields the reading said were there but unclear, named so the vendor knows what to fix.
+    const unclear = (p.first?.unclear ?? []).filter((f) => wanted(kind).includes(f)).map((f) => LABEL[f] ?? f);
     if (!p.first?.readable) {
-      said.push(`The ${name} cannot be read`);
+      if (unclear.length) {
+        said.push(`The ${name} cannot be read: the ${list(unclear)} ${unclear.length === 1 ? "is" : "are"} unclear`);
+        asks.push({ text: `We could not read the ${list(unclear)} on your ${name}. Please send a clearer copy.`, mention: [name] });
+      } else {
+        said.push(`The ${name} cannot be read`);
+        asks.push({ text: `Your ${name} is hard to read. Please send a clearer copy.`, mention: [name] });
+      }
+      continue;
+    }
+    if (typeDisagrees(p)) {
+      said.push(`Two readings of the ${name} disagree on what kind of paper it is`);
       asks.push({ text: `Your ${name} is hard to read. Please send a clearer copy.`, mention: [name] });
       continue;
     }
     const notFound: string[] = [];
     const disagree: string[] = [];
     for (const f of REQUIRED[kind]) {
+      if (kind === "w9" && f === "ein" && ssnInstead(p)) continue; // check 10 sends this to a person
       const v = read(p, f);
       if (!v.ok) (v.why === "disagree" ? disagree : notFound).push(LABEL[f] ?? f);
     }

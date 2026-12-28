@@ -1,6 +1,6 @@
 import type { Check, Kind, OtherCase, Paper, TextField } from "./types";
 import { pass, person, waiting } from "./result";
-import { clearer, current, neededFor, read, waitFor } from "./papers";
+import { clearer, current, neededFor, read, waitFor, ssnInstead } from "./papers";
 import { gstinCheck, normId } from "./formats";
 
 type Id = { label: "GSTIN" | "EIN" | "PAN"; id: string };
@@ -66,6 +66,20 @@ export const check13: Check = (input) => {
     if (hit) return person(13, `Same ${hit.label} as ${o.name}, another open application. A person compares them`);
   }
 
+  // The same bank account as another vendor. Never a reason to reject on its own: a person compares them.
+  const bankPaper = current(input.papers, "bank");
+  const acct = bankPaper ? read(bankPaper, "accountNumber") : null;
+  const mine = new Set([acct?.ok ? normId(acct.value) : "", normId(input.answers.account1), normId(input.answers.account2)].filter(Boolean));
+  for (const o of [...approved, ...open]) {
+    if ((o.accounts ?? []).some((a) => mine.has(normId(a)))) {
+      const what = o.status === "approved" ? "a vendor you already approved" : "another open application";
+      return person(13, `Same bank account as ${o.name}, ${what}. A person compares them`);
+    }
+  }
+
+  if (ssnInstead(current(input.papers, "w9")) && !ours.length) {
+    return person(13, "The W-9 shows no EIN, so we cannot look for a duplicate by tax ID. A person checks it");
+  }
   if (missing.length) return waiting(13, waitFor(missing));
   if (unclear) return waiting(13, clearer(unclear));
   if (!ours.length) return waiting(13, "Waiting for the tax papers");

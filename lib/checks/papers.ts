@@ -1,5 +1,5 @@
 import type { CheckInput, Country, DocType, Kind, Paper, TextField } from "./types";
-import { gstinCheck, normId } from "./formats";
+import { gstinCheck, normId, w9Type } from "./formats";
 import { list } from "./result";
 
 export const KIND_OF: Record<DocType, Kind | null> = {
@@ -78,6 +78,13 @@ export const mentionFor = (kind: Kind) => (kind === "bank" ? ["cheque", "voided 
 /** Fields that are numbers. If a second reading disagrees on one of them, we cannot trust that paper. */
 const NUMBERS: TextField[] = ["pan", "gstin", "ein", "ifsc", "routing", "accountNumber", "state"];
 
+/** Names. A second reading must agree on these too, ignoring only capitals, spaces and punctuation. */
+const NAMES: TextField[] = ["name", "legalName", "tradeName", "businessName", "accountName", "bank"];
+const normName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** A second reading says this is a different kind of paper, so nothing on it can be trusted. */
+export const typeDisagrees = (p: Paper) => Boolean(p.first && p.second && p.second.docType !== p.first.docType);
+
 export type Value = { ok: true; value: string } | { ok: false; why: "unreadable" | "missing" | "disagree" };
 
 /** A field on a paper, or why we cannot use it. Missing or unclear is never a guess. */
@@ -85,11 +92,24 @@ export function read(p: Paper, field: TextField): Value {
   if (!p.first || !p.first.readable) return { ok: false, why: "unreadable" };
   const v = p.first.fields[field];
   if (typeof v !== "string" || !v.trim()) return { ok: false, why: "missing" };
-  if (p.second && NUMBERS.includes(field)) {
+  if (p.second) {
+    if (typeDisagrees(p)) return { ok: false, why: "disagree" };
     const again = p.second.fields[field];
-    if (typeof again !== "string" || normId(again) !== normId(v)) return { ok: false, why: "disagree" };
+    const same = NUMBERS.includes(field) ? normId : NAMES.includes(field) ? normName : null;
+    if (same && (typeof again !== "string" || same(again) !== same(v))) return { ok: false, why: "disagree" };
   }
   return { ok: true, value: v.trim() };
+}
+
+/**
+ * A W-9 for an individual or sole proprietor that shows no EIN. Such a vendor may give a Social Security number
+ * instead, which we never read or keep. Then checks 3 and 10 do not ask for an EIN: a person looks.
+ */
+export function ssnInstead(p: Paper | null): boolean {
+  if (!p || kindOf(p) !== "w9") return false;
+  const type = read(p, "taxType");
+  const ein = read(p, "ein");
+  return type.ok && !ein.ok && ein.why === "missing" && Boolean(w9Type(type.value)?.allows.includes("Sole proprietor"));
 }
 
 /** "Waiting for a clearer copy of the cheque". */

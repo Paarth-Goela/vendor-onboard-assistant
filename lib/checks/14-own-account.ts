@@ -24,6 +24,9 @@ export const check14: Check = (input, earlier) => {
     }
     return person(14, `The bank account is in the name "${name}". The vendor said it is part of a group${parent ? ` with parent "${parent}"` : ""}. A person decides`);
   }
+  if (f.bankNear) {
+    return person(14, `The bank account is in the name "${name}", ${f.bankScore}% alike to the legal name but not the same. A person decides if it is the vendor's own`);
+  }
   if (f.explained && f.proof) {
     return person(14, `The bank account is in the name "${name}". The vendor explained why and sent proof. A person decides if it is the vendor's own`);
   }

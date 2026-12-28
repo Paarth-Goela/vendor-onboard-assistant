@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { GoogleGenAI } from "@google/genai";
 import { BACKUP_MODEL, MODEL } from "@/lib/ai/client";
-import { GeminiUnavailable, wakeGemini } from "@/lib/ai/ask";
+import { ask, GeminiUnavailable, wakeGemini } from "@/lib/ai/ask";
 import { askSetupGemini } from "@/lib/ai/setup-check";
 
 function fakeClient(create: ReturnType<typeof vi.fn>) {
@@ -51,4 +51,23 @@ describe("Gemini setup check", () => {
     await expect(askSetupGemini(fakeClient(create))).rejects.toMatchObject({ status: 400 });
     expect(create).toHaveBeenCalledOnce();
   });
+
+  it("turns off the SDK's own retries, so one busy call is one request and does not use up the daily limit", async () => {
+    const create = vi.fn().mockResolvedValue({ output_text: "ready" });
+    await askSetupGemini(fakeClient(create));
+    const options = create.mock.calls[0][1];
+    expect(options).toMatchObject({ retries: { strategy: "none" } });
+  });
+
+  it("really cancels a call that takes too long, instead of leaving it running in the background", async () => {
+    let seen: AbortSignal | undefined;
+    const create = vi.fn((_body: unknown, options: { signal?: AbortSignal }) => {
+      seen = options?.signal;
+      return new Promise((_, reject) => options?.signal?.addEventListener("abort", () => reject(options.signal!.reason)));
+    });
+    await expect(ask({ input: "hi", timeoutMs: 50 }, fakeClient(create))).rejects.toBeInstanceOf(GeminiUnavailable);
+    expect(create).toHaveBeenCalledTimes(2); // the main model, then the backup once
+    expect(seen?.aborted).toBe(true);
+  });
 });
+

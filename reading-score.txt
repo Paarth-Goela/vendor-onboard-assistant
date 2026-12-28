@@ -1,0 +1,76 @@
+Reading score, 2026-12-26T20:19:17.763Z
+Papers read live: 11 of 50
+All fields: 69/279 (24.7%)
+
+By field:
+docType        11/50
+readable       11/11
+name           4/14
+pan            3/9
+legalName      2/11
+tradeName      2/11
+gstin          2/11
+state          2/11
+businessType   2/11
+accountName    5/23
+accountNumber  5/23
+bank           5/23
+ifsc           5/23
+routing        5/23
+businessName   1/5
+ein            1/5
+taxType        1/5
+signed         1/5
+date           1/5
+
+By paper:
+OK      coromandel/pan-card.pdf (13.5 s, gemini-3.5-flash)
+OK      coromandel/gst-certificate.pdf (11.3 s, gemini-3.5-flash)
+OK      coromandel/cheque.pdf (20.3 s, gemini-3.5-flash)
+FAILED  coromandel/bank-letter.pdf (93.4 s): Saved reading, because Gemini is busy
+OK      harbor-lane/w9.pdf (13.7 s, gemini-3.5-flash)
+OK      harbor-lane/voided-check.pdf (54.5 s, gemini-3.5-flash)
+OK      harbor-lane/bank-letter.pdf (13.6 s, gemini-3.5-flash)
+OK      saffron/pan-card.pdf (21.2 s, gemini-3.5-flash)
+FAILED  saffron/gst-certificate.pdf (93.3 s): Saved reading, because Gemini is busy
+OK      saffron/cheque.pdf (13.3 s, gemini-3.5-flash)
+OK      saffron/bank-letter.pdf (13.7 s, gemini-3.5-flash)
+OK      meridian/pan-card.pdf (35.6 s, gemini-3.5-flash)
+OK      meridian/gst-certificate.pdf (20.5 s, gemini-3.5-flash)
+FAILED  meridian/cheque.pdf (67.0 s): Saved reading, because Gemini is busy
+FAILED  meridian/bank-letter.pdf (67.0 s): Saved reading, because Gemini is busy
+FAILED  nilgiri/pan-card.pdf (66.8 s): Saved reading, because Gemini is busy
+FAILED  nilgiri/gst-certificate.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  nilgiri/cheque.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  nilgiri/bank-letter.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  nilgiri/bank-letter-new-account.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  bluepeak/w9.pdf (66.4 s): Saved reading, because Gemini is busy
+FAILED  bluepeak/pan-card.pdf (67.0 s): Saved reading, because Gemini is busy
+FAILED  bluepeak/gst-certificate.pdf (66.9 s): Saved reading, because Gemini is busy
+FAILED  bluepeak/bank-letter.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  kaveri/pan-card.pdf (66.7 s): Saved reading, because Gemini is busy
+FAILED  kaveri/gst-certificate.pdf (66.9 s): Saved reading, because Gemini is busy
+FAILED  kaveri/cheque.pdf (66.7 s): Saved reading, because Gemini is busy
+FAILED  kaveri/bank-letter.pdf (66.7 s): Saved reading, because Gemini is busy
+FAILED  copycat/pan-card.pdf (66.5 s): Saved reading, because Gemini is busy
+FAILED  copycat/gst-certificate.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  copycat/cheque.pdf (66.5 s): Saved reading, because Gemini is busy
+FAILED  copycat/bank-letter.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  lakeshore/w9.pdf (66.7 s): Saved reading, because Gemini is busy
+FAILED  lakeshore/voided-check.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  lakeshore/bank-letter.pdf (66.6 s): Saved reading, because Gemini is busy
+FAILED  malwa/pan-card.pdf (66.8 s): Saved reading, because Gemini is busy
+FAILED  malwa/gst-certificate.pdf (66.8 s): Saved reading, because Gemini is busy
+FAILED  malwa/cheque.pdf (66.7 s): Saved reading, because Gemini is busy
+FAILED  malwa/bank-letter.pdf (66.7 s): Saved reading, because Gemini is busy
+FAILED  cedar-point/w9.pdf (66.4 s): Saved reading, because Gemini is busy
+FAILED  cedar-point/voided-check.pdf (67.0 s): Saved reading, because Gemini is busy
+FAILED  cedar-point/bank-letter.pdf (84.5 s): Saved reading, because Gemini is busy
+FAILED  faulty/electricity-bill.pdf (66.5 s): Saved reading, because Gemini is busy
+FAILED  faulty/brochure.pdf (134.7 s): Saved reading, because Gemini is busy
+FAILED  faulty/w9-unsigned.pdf (109.0 s): Saved reading, because Gemini is busy
+FAILED  faulty/blurry-pan-card.pdf (324.3 s): Saved reading, because Gemini is busy
+FAILED  faulty/gst-wrong-state.pdf (234.7 s): Saved reading, because Gemini is busy
+FAILED  faulty/gst-bad-check-digit.pdf (93.5 s): Saved reading, because Gemini is busy
+FAILED  faulty/cheque-other-account.pdf (66.5 s): Saved reading, because Gemini is busy
+FAILED  faulty/gst-with-instructions.pdf (66.5 s): Saved reading, because Gemini is busy

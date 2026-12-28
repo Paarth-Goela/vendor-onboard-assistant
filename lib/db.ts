@@ -1,5 +1,24 @@
-import { neon } from "@neondatabase/serverless";
+import { neon, neonConfig } from "@neondatabase/serverless";
 import { setting } from "@/lib/settings";
+
+/**
+ * Retry a database request only when the connection failed before anything was sent
+ * (host unreachable, refused, name lookup). A request that may have reached the database is never sent twice.
+ */
+const BEFORE_SEND = /ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|ENOTFOUND|EAI_AGAIN|UND_ERR_CONNECT_TIMEOUT/;
+neonConfig.fetchFunction = async (url: string, init: RequestInit) => {
+  for (let tries = 1; ; tries++) {
+    try {
+      // A stalled request fails after 20 s, so a run stops cleanly and can be run again.
+      const signal = init.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(20_000)]) : AbortSignal.timeout(20_000);
+      return await fetch(url, { ...init, cache: "no-store", signal });
+    } catch (err) {
+      const code = String((err as { cause?: { code?: string } })?.cause?.code ?? "");
+      if (tries >= 3 || !BEFORE_SEND.test(code)) throw err;
+      await new Promise((r) => setTimeout(r, 400 * tries));
+    }
+  }
+};
 
 /**
  * The Neon database, over HTTP. Use it as a tagged template: await db()`select ...`.
@@ -136,24 +155,81 @@ const SCHEMA = [
     created_at timestamptz not null default now()
   )`,
   `create table if not exists app_settings (key text primary key, value jsonb not null)`,
+  // A Google Form arrives in parts (start, one call per file, finish). They wait here until finish.
+  `create table if not exists google_parts (
+    response_id text not null,
+    idx int not null,
+    question text,
+    name text,
+    too_big boolean not null default false,
+    data bytea,
+    answers jsonb,
+    created_at timestamptz not null default now(),
+    primary key (response_id, idx)
+  )`,
   `create index if not exists papers_case on papers(case_id)`,
   `create index if not exists steps_run on run_steps(run_id, ord)`,
   `create index if not exists messages_case on messages(case_id, id)`,
   `create index if not exists history_case on history(case_id, id)`,
+  // A run is carried out by one caller only: the first to claim it.
+  `alter table runs add column if not exists claimed_at timestamptz`,
+  // What each outside confirmation was for. If the tax IDs or the bank account change, it stops counting.
+  `alter table cases add column if not exists reg_confirmed_for text`,
+  `alter table cases add column if not exists bank_confirmed_for text`,
+  // The vendor's last reply could not be read yet (Gemini was busy). Approve stays locked until it is.
+  `alter table cases add column if not exists reply_unread boolean not null default false`,
+  // At most one moving run per case. Older duplicates are stopped first so the index can be made.
+  `update runs r set status = 'stopped', finished_at = now() where r.status = 'running' and exists
+     (select 1 from runs o where o.case_id = r.case_id and o.status = 'running' and (o.started_at, o.id) > (r.started_at, r.id))`,
+  // What the browser's sharpness check said about a photo, before it was read. Never decides a check.
+  `alter table papers add column if not exists sharpness jsonb`,
+  // Files are kept until a person deletes one, with a reason. The row and its readings always stay.
+  `alter table papers add column if not exists deleted_at timestamptz`,
+  `alter table papers add column if not exists deleted_by text`,
+  `alter table papers add column if not exists deleted_reason text`,
+  // The vendor's email, for alerts that carry only a link.
+  `alter table cases add column if not exists email text`,
+  `alter table cases add column if not exists contact_phone text`, // the trusted contact's number, typed by our team
+  // The chat pane: questions asked before the form is sent wait with the form's draft, then join the case.
+  `alter table messages alter column case_id drop not null`,
+  `alter table messages add column if not exists draft_code text`,
+  `alter table messages add column if not exists for_person boolean not null default false`,
+  `create index if not exists messages_draft on messages(draft_code) where draft_code is not null`,
+  // Managing vendors: hold, and notes for the team only.
+  `alter table cases add column if not exists on_hold boolean not null default false`,
+  `alter table cases add column if not exists hold_reason text`,
+  `create table if not exists notes (
+    id bigserial primary key,
+    case_id text not null references cases(id) on delete cascade,
+    body text not null,
+    created_at timestamptz not null default now()
+  )`,
+  `create unique index if not exists runs_one_live on runs(case_id) where status = 'running'`,
 ];
 
-let ready: Promise<void> | null = null;
+// Kept on globalThis, so the dev server remembers it across code reloads instead of setting up again each time.
+const g = globalThis as { vendorSchemaReady?: Promise<void> | null };
+let ready: Promise<void> | null = g.vendorSchemaReady ?? null;
 
-/** Make sure every table exists. Cheap after the first call in a process. */
+/**
+ * Make sure every table exists. All statements go in one request, as one transaction: one round trip
+ * instead of one per statement (34 took 4.4 s on a good connection, much longer on a shaky one).
+ * Free after the first call in a process.
+ */
 export function ensureSchema(): Promise<void> {
-  ready ??= (async () => {
+  ready ??= g.vendorSchemaReady = (async () => {
     const sql = db();
-    for (const statement of SCHEMA) await sql.query(statement);
+    await sql.transaction(SCHEMA.map((statement) => sql.query(statement)));
   })().catch((err) => {
-    ready = null;
+    ready = g.vendorSchemaReady = null;
     throw err;
   });
   return ready;
+}
+
+/** Tests only: forget that the tables were set up, so the next call sets them up again. */
+export function forgetSchemaForTests() {
+  ready = g.vendorSchemaReady = null;
 }
 
 /** db() after the tables exist. Use this everywhere except the setup page. */

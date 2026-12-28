@@ -2,8 +2,10 @@ import { GoogleGenAI } from "@google/genai";
 import { setting } from "@/lib/settings";
 
 /** The model that reads papers and writes messages, and the one we try once if it is busy. */
-export const MODEL = "gemini-4-hydrogen";
-export const BACKUP_MODEL = "gemini-3.8-flash";
+// 27 Dec 2026: gemini-4-hydrogen and gemini-3.8-flash gave no answer within 30 s, and gemini-2.5-flash is closed to new users.
+// gemini-3.5-flash answered, so it is the main model. gemini-4-hydrogen stays as the backup.
+export const MODEL = "gemini-3.5-flash";
+export const BACKUP_MODEL = "gemini-4-hydrogen";
 
 /** The Gemini client. Every request is sent with store: false, because Google keeps requests by default. */
 export function gemini() {

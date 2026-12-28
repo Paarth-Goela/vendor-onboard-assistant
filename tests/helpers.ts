@@ -113,12 +113,14 @@ export function inputFor(
     baseline?: Partial<BankBaseline>;
     others?: OtherCase[];
     caseName?: string | null;
+    typedName?: string | null;
     caseId?: string;
   } = {},
 ): CheckInput {
   return {
     caseId: o.caseId ?? v.key,
     caseName: o.caseName !== undefined ? o.caseName : v.name,
+    typedName: o.typedName !== undefined ? o.typedName : v.name,
     answers: answersFor(v, o.answers),
     papers: o.papers ?? standardPapers(v),
     isFirstForm: o.isFirstForm ?? true,

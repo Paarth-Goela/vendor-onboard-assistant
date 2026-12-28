@@ -55,16 +55,22 @@ export async function ask(req: AskRequest, client?: GoogleGenAI): Promise<AskRes
   const c = client ?? gemini();
   let lastError: unknown;
   for (const model of [MODEL, BACKUP_MODEL]) {
+    const ms = req.timeoutMs ?? 25_000;
     try {
+      // The SDK would retry a busy answer up to 4 times on its own, using up the daily limit and taking
+      // about 30 s. We turn that off: we try the backup once ourselves. The signal really cancels a slow call.
       const out = await withTimeout(
-        c.interactions.create({
-          model,
-          input: req.input as never,
-          ...(req.system ? { system_instruction: req.system } : {}),
-          ...(req.schema ? { response_format: { type: "text", mime_type: "application/json", schema: req.schema } } : {}),
-          store: false,
-        } as never),
-        req.timeoutMs ?? 25_000,
+        c.interactions.create(
+          {
+            model,
+            input: req.input as never,
+            ...(req.system ? { system_instruction: req.system } : {}),
+            ...(req.schema ? { response_format: { type: "text", mime_type: "application/json", schema: req.schema } } : {}),
+            store: false,
+          } as never,
+          { retries: { strategy: "none" }, signal: AbortSignal.timeout(ms) } as never,
+        ),
+        ms + 1_000,
       );
       const text = String((out as { output_text?: unknown }).output_text ?? "").trim();
       if (!text) throw new Error("Gemini returned an empty response.");

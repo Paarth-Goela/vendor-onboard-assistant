@@ -1,5 +1,5 @@
 import type { CheckInput, Kind, Paper } from "./types";
-import { gstType, sameName, w9Type } from "./formats";
+import { gstType, nameScore, NEAR_NAME, sameName, w9Type } from "./formats";
 import { clearer, current, isProof, neededFor, read, waitFor } from "./papers";
 
 /** The names that checks 4 and 14 compare. */
@@ -13,6 +13,8 @@ export interface NameFacts {
   bankName: string | null;
   bankWait: string | null;
   bankMatches: boolean | null; // null while there is nothing to compare with
+  bankScore: number | null; // how alike the bank name is to the closest allowed name, 0 to 100
+  bankNear: boolean; // different, but alike enough that a person compares them
   group: boolean; // the vendor said it is part of a group
   explained: boolean; // the vendor gave a reason for a different name
   proof: boolean; // and sent a paper to prove it
@@ -68,6 +70,8 @@ export function nameFacts(input: CheckInput): NameFacts {
   }
 
   const name = bankName;
+  const bankMatches = name && allowed.length ? allowed.some((n) => sameName(n, name)) : null;
+  const bankScore = name && allowed.length ? Math.max(...allowed.map((n) => nameScore(n, name))) : null;
   const explained = !!input.answers.nameReason?.trim();
   return {
     legal,
@@ -78,7 +82,10 @@ export function nameFacts(input: CheckInput): NameFacts {
     bank,
     bankName,
     bankWait,
-    bankMatches: name && allowed.length ? allowed.some((n) => sameName(n, name)) : null,
+    bankMatches,
+    bankScore,
+    // Only against the tax papers' name: the name typed on our side is not proof of anything.
+    bankNear: bankMatches === false && legalFrom === "tax" && bankScore !== null && bankScore >= NEAR_NAME,
     group: input.answers.group === true,
     explained,
     proof: explained && input.papers.some((p) => isProof(input, p)),

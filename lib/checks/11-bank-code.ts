@@ -2,7 +2,7 @@ import type { Check, VendorAsk } from "./types";
 import { ask, pass, person, waiting } from "./result";
 import { clearer, current, read, readOnce, shortName } from "./papers";
 import { ifscShapeOk, routingCheck, tidy } from "./formats";
-import { IFSC_CODES, namesBank } from "@/lib/data/banks";
+import { IFSC_CODES, ROUTING_NUMBERS, namesBank } from "@/lib/data/banks";
 
 const looksWrong = (label: string): VendorAsk => ({
   text: `The ${label} on your bank paper does not look right. Please send a clearer copy or a bank letter.`,
@@ -54,7 +54,19 @@ export const check11: Check = (input) => {
       const sentence = result === "bad_shape" ? `Routing number ${code} is not nine digits` : `Routing number ${code} fails its check digit`;
       return ask(11, sentence, [looksWrong("routing number")], readOnce(bank));
     }
-    return pass(11, "Routing number passes its check digit");
+    const listed = ROUTING_NUMBERS[code];
+    if (!listed) return pass(11, "Routing number passes its check digit. It is not in our list of banks, so which bank it belongs to was not checked");
+    const named = read(bank, "bank");
+    if (!named.ok) return waiting(11, clearer(bank));
+    if (!namesBank(named.value, listed)) {
+      return ask(
+        11,
+        `Routing number ${code} belongs to ${listed}, but the ${shortName(bank)} says ${named.value}`,
+        [{ text: "The routing number on your bank paper does not belong to the bank named on it. Please send a clearer copy or a bank letter.", mention: ["routing number"] }],
+        readOnce(bank),
+      );
+    }
+    return pass(11, `Routing number passes its check digit and belongs to ${listed}`);
   }
 
   return waiting(11, clearer(bank)); // no code could be read, and check 3 has asked for a clearer copy

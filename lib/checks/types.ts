@@ -52,6 +52,7 @@ export interface Reading {
   about: string; // a few words on what the paper is
   readable: boolean;
   fields: Fields;
+  unclear?: TextField[]; // fields we need that were there but too blurry, dark or cut off to read. Each is null in fields
 }
 
 export type FileProblem =
@@ -102,11 +103,13 @@ export interface OtherCase {
   gstin: string | null;
   ein: string | null;
   pan: string | null; // the PAN card's, or the PAN inside the GSTIN
+  accounts?: string[]; // its bank account numbers: typed on its first form, or on its first bank paper
 }
 
 export interface CheckInput {
   caseId: string;
   caseName: string | null; // as our employee typed it. null if the form came without a case code
+  typedName?: string | null; // the legal name typed on the form, by our employee or the vendor. Check 4 compares it with the papers
   answers: Answers;
   papers: Paper[];
   isFirstForm: boolean;

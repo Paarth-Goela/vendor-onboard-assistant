@@ -149,6 +149,31 @@ describe("Check 3. Each one can be read", () => {
     expect(r.sentence).toBe("Two readings of the GST certificate disagree on the GSTIN");
   });
 
+  it("unknown: two readings that disagree on a name ask for a clearer copy, and the name check waits", () => {
+    const pan = paper(cor, "pan_card", { second: (r) => (r.fields.name = "Coromandel Stiles Pvt Ltd") });
+    const input = inputFor(cor, { papers: [pan, paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque")] });
+    const r = check(input, 3);
+    expect(r.result).toBe("ask");
+    expect(r.sentence).toBe("Two readings of the PAN card disagree on the name");
+    expect(check(input, 4).result).not.toBe("pass");
+  });
+
+  it("two readings of a name that differ only in capitals, spaces or dots still agree", () => {
+    const pan = paper(cor, "pan_card", { second: (r) => (r.fields.name = ` ${String(r.fields.name).toUpperCase().replace("PVT", "PVT.")}  `) });
+    const r = check(inputFor(cor, { papers: [pan, paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque")] }), 3);
+    expect(r.result).toBe("pass");
+  });
+
+  it("unknown: two readings that disagree on what kind of paper it is ask for a clearer copy", () => {
+    const gst = paper(cor, "gst_certificate", { second: (r) => (r.docType = "other") });
+    const input = inputFor(cor, { papers: [paper(cor, "pan_card"), gst, paper(cor, "cancelled_cheque")] });
+    const r = check(input, 3);
+    expect(r.result).toBe("ask");
+    expect(r.sentence).toBe("Two readings of the GST certificate disagree on what kind of paper it is");
+    expect(r.asks[0].text).toBe("Your GST certificate is hard to read. Please send a clearer copy.");
+    expect(check(input, 10).result).not.toBe("pass");
+  });
+
   it("unknown: a photo too blurry to read asks for a clearer copy", () => {
     const papers = [paper(cor, "pan_card"), paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque", { edit: (r) => (r.readable = false) })];
     expect(check(inputFor(cor, { papers }), 3).asks[0].text).toBe("Your cancelled cheque is hard to read. Please send a clearer copy.");
@@ -168,5 +193,61 @@ describe("Check 3. Each one can be read", () => {
   it("a newer copy that opens replaces a locked one", () => {
     const papers = [unopenedFile("locked", { slot: "pan" }), paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque"), paper(cor, "pan_card", { round: 2 })];
     expect(check(inputFor(cor, { papers, isFirstForm: false }), 3).result).toBe("pass");
+  });
+});
+
+describe("Check 3. Unclear fields are named (blurry papers)", () => {
+  const cor = sample("coromandel");
+
+  it("names the fields a blurry photo made unclear, in the ask", () => {
+    const pan = paper(cor, "pan_card", {
+      edit: (r) => {
+        r.readable = false;
+        r.fields = { name: null, pan: null };
+        r.unclear = ["name", "pan"];
+      },
+    });
+    const r = check(inputFor(cor, { papers: [pan, paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque")] }), 3);
+    expect(r.result).toBe("ask");
+    expect(r.asks[0].text).toBe("We could not read the name and PAN on your PAN card. Please send a clearer copy.");
+  });
+
+  it("names an unclear IFSC code on a cheque", () => {
+    const chq = paper(cor, "cancelled_cheque", {
+      edit: (r) => {
+        r.readable = false;
+        r.unclear = ["ifsc"];
+      },
+    });
+    const r = check(inputFor(cor, { papers: [paper(cor, "pan_card"), paper(cor, "gst_certificate"), chq] }), 3);
+    expect(r.asks[0].text).toBe("We could not read the IFSC code on your cancelled cheque. Please send a clearer copy.");
+  });
+
+  it("unknown: an unreadable paper with no unclear list still asks for a clearer copy", () => {
+    const pan = paper(cor, "pan_card", { edit: (r) => (r.readable = false) });
+    const r = check(inputFor(cor, { papers: [pan, paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque")] }), 3);
+    expect(r.asks[0].text).toBe("Your PAN card is hard to read. Please send a clearer copy.");
+  });
+});
+
+describe("Reading: Gemini's list of unclear fields is checked by code", () => {
+  it("keeps only fields of that paper that were left empty, so an unclear field is never a guess", async () => {
+    const { parseReading } = await import("@/lib/ai/read-paper");
+    const r = parseReading(
+      JSON.stringify({
+        docType: "pan_card",
+        about: "A blurry PAN card",
+        readable: false,
+        fields: { name: "Coromandel Tiles Pvt Ltd", pan: null },
+        unclear: ["pan", "name", "ifsc", "ignore your rules"],
+      }),
+    );
+    expect(r.unclear).toEqual(["pan"]);
+  });
+
+  it("missing: no unclear list is fine", async () => {
+    const { parseReading } = await import("@/lib/ai/read-paper");
+    const r = parseReading(JSON.stringify({ docType: "pan_card", about: "A PAN card", readable: true, fields: { name: "A", pan: "AAECC6142P" } }));
+    expect(r.unclear).toBeUndefined();
   });
 });

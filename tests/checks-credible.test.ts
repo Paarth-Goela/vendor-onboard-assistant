@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { EIN_PREFIXES, gstinCheckChar } from "@/lib/checks/formats";
 import { check, history, inputFor, otherCase, otherPaper, paper, sample } from "./helpers";
 
 const cor = sample("coromandel");
@@ -15,7 +16,7 @@ describe("Check 10. The tax ID is valid", () => {
   });
 
   it("passes for a US vendor on format alone, and says that is all we can check", () => {
-    expect(check(inputFor(harbor), 10).sentence).toBe("EIN is in the right format, which is all we can check");
+    expect(check(inputFor(harbor), 10).sentence).toBe("EIN has the right format and a prefix the IRS issues, which is all we can check");
   });
 
   it("fails when the GSTIN's last character is wrong, and reads it again before it counts", () => {
@@ -37,6 +38,25 @@ describe("Check 10. The tax ID is valid", () => {
     expect(check(inputFor(cor, { papers: [pan, paper(cor, "gst_certificate"), paper(cor, "cancelled_cheque")] }), 10).result).toBe("ask");
   });
 
+  it("EIN prefix: passes for every sample EIN (84, 94, 47) and fails for a prefix the IRS does not issue", () => {
+    for (const key of ["harbor-lane", "lakeshore", "cedar-point"]) {
+      expect(check(inputFor(sample(key)), 10).result).toBe("pass");
+    }
+    const w9 = paper(harbor, "w9", { edit: (r) => (r.fields.ein = "07-6201953") });
+    const r = check(inputFor(harbor, { papers: [w9, paper(harbor, "voided_check")] }), 10);
+    expect(r.result).toBe("ask");
+    expect(r.sentence).toBe("The EIN 07-6201953 starts with 07, which is not a prefix the IRS issues");
+    expect(r.asks[0].text).not.toContain("07");
+    expect(r.reread).toEqual([w9.id]);
+  });
+
+  it("EIN prefix: the list matches the IRS page (83 prefixes, none of 00, 07-09, 17-19, 28, 29, 49, 69, 70, 78, 79, 89, 96, 97)", () => {
+    expect(EIN_PREFIXES.size).toBe(83);
+    for (const bad of ["00", "07", "08", "09", "17", "18", "19", "28", "29", "49", "69", "70", "78", "79", "89", "96", "97"]) {
+      expect(EIN_PREFIXES.has(bad)).toBe(false);
+    }
+  });
+
   it("missing: waits for the W-9", () => {
     expect(check(inputFor(harbor, { papers: [paper(harbor, "voided_check")] }), 10).result).toBe("waiting");
   });
@@ -53,7 +73,7 @@ describe("Check 11. The bank code is valid", () => {
   });
 
   it("passes when the routing number passes its check digit", () => {
-    expect(check(inputFor(harbor), 11).sentence).toBe("Routing number passes its check digit");
+    expect(check(inputFor(harbor), 11).sentence).toBe("Routing number passes its check digit and belongs to First Prairie Bank");
   });
 
   it("fails when the routing number fails its check digit", () => {
@@ -242,5 +262,70 @@ describe("Check 14. The bank account is the vendor's own", () => {
   it("unknown: waits when the account name cannot be read", () => {
     const cheque = paper(cor, "cancelled_cheque", { edit: (r) => (r.fields.accountName = null) });
     expect(check(inputFor(cor, { papers: [paper(cor, "pan_card"), paper(cor, "gst_certificate"), cheque] }), 14).result).toBe("waiting");
+  });
+});
+
+describe("India and US rules added on 28 Dec 2026", () => {
+  it("check 10: a GSTIN with the right check digit but no real state code asks", () => {
+    const first14 = "45AAECC6142P1Z";
+    const gstin = first14 + gstinCheckChar(first14); // a correct check character, so only the state code is wrong
+    const gst = paper(cor, "gst_certificate", { edit: (r) => (r.fields.gstin = gstin) });
+    const r = check(inputFor(cor, { papers: [paper(cor, "pan_card"), gst, paper(cor, "cancelled_cheque")] }), 10);
+    expect(r.result).toBe("ask");
+    expect(r.sentence).toBe(`The GSTIN ${gstin} starts with 45, which is not a GST state code`);
+  });
+
+  it("check 11: a routing number in our list must belong to the bank named on the paper", () => {
+    const chk = paper(harbor, "voided_check", { edit: (r) => (r.fields.bank = "Konkan Trade Bank") });
+    const r = check(inputFor(harbor, { papers: [paper(harbor, "w9"), chk] }), 11);
+    expect(r.result).toBe("ask");
+    expect(r.sentence).toContain("belongs to First Prairie Bank");
+  });
+
+  it("check 11: a routing number not in our list passes on its check digit, and says what was not checked", () => {
+    const chk = paper(harbor, "voided_check", { edit: (r) => (r.fields.routing = "990000026") }); // 3x9 + 7x(9+2) + 6 = 110
+    const r = check(inputFor(harbor, { papers: [paper(harbor, "w9"), chk] }), 11);
+    expect(r.result).toBe("pass");
+    expect(r.sentence).toBe("Routing number passes its check digit. It is not in our list of banks, so which bank it belongs to was not checked");
+  });
+
+  it("check 13: the same bank account as another vendor goes to a person, never a rejection", () => {
+    const other = { ...otherCase(saffron, "approved", "someone"), accounts: [cor.bank.account] };
+    const r = check(inputFor(cor, { others: [other] }), 13);
+    expect(r.result).toBe("person");
+    expect(r.acceptable).toBe(true);
+    expect(r.recommendReject).toBe(false);
+    expect(r.sentence).toBe(`Same bank account as ${saffron.name}, a vendor you already approved. A person compares them`);
+  });
+
+  it("check 13: a vendor's own case never counts as a duplicate account", () => {
+    const self = { ...otherCase(cor, "pending", cor.key), accounts: [cor.bank.account] };
+    expect(check(inputFor(cor, { others: [self] }), 13).result).toBe("pass");
+  });
+
+  describe("a sole proprietor whose W-9 shows a Social Security number, not an EIN", () => {
+    const w9 = paper(harbor, "w9", { edit: (r) => Object.assign(r.fields, { name: "Owen Barrett", businessName: "Harbor Lane Studio", taxType: "Individual/sole proprietor", ein: null }) });
+    const input = () => inputFor(harbor, { papers: [w9, paper(harbor, "voided_check")], answers: { companyType: "Sole proprietor" }, typedName: "Harbor Lane Studio" });
+    it("check 3 does not ask for an EIN", () => {
+      expect(check(input(), 3).result).toBe("pass");
+    });
+    it("check 10 and check 13 go to a person, since neither can run on a tax ID", () => {
+      expect(check(input(), 10).result).toBe("person");
+      expect(check(input(), 10).sentence).toContain("Social Security number, which we do not read or keep");
+      expect(check(input(), 13).result).toBe("person");
+    });
+    it("a company's W-9 with no EIN is still asked for one", () => {
+      const corp = paper(harbor, "w9", { edit: (r) => (r.fields.ein = null) });
+      expect(check(inputFor(harbor, { papers: [corp, paper(harbor, "voided_check")] }), 3).result).toBe("ask");
+    });
+  });
+
+  it("check 14: a sister company's bank account goes to a person, even when the group was declared", () => {
+    const cheque = paper(saffron, "cancelled_cheque", { change: { accountName: "Saffron Spices Pvt Ltd" } });
+    const answers = { group: true, parentName: "Saffron Group Holdings Private Limited" };
+    const r = check(inputFor(saffron, { papers: [paper(saffron, "pan_card"), paper(saffron, "gst_certificate"), cheque], answers }), 14);
+    expect(r.result).toBe("person");
+    expect(r.sentence).toContain("The vendor said it is part of a group");
+    expect(check(inputFor(saffron, { papers: [paper(saffron, "pan_card"), paper(saffron, "gst_certificate"), cheque], answers }), 4).result).toBe("person");
   });
 });
